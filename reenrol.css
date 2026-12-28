@@ -64,3 +64,7 @@
 #edit-answers{ width:100%; }
 #reenrol-status[data-state=success]{ border:1px solid #b9e3cb; border-radius:16px; background:#effbf3; padding:18px; }
 @media(max-width:350px){ #review-answers dl{grid-template-columns:1fr;gap:3px} #review-answers dd{margin-bottom:8px} }
+.join-parents{ border:1px solid #b9e3cb; background:#f2fbf5; border-radius:18px; padding:20px; text-align:center; }
+.join-parents h3{margin:0 0 8px;color:#16714d;}
+.join-parents p{margin:0 0 14px;color:var(--teal-dark);}
+.join-parents .button{width:100%;justify-content:center;background:#16714d;color:#fff;}

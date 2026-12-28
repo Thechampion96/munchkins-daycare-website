@@ -101,6 +101,13 @@ form.addEventListener("submit", async event => {
     answers.replaceChildren();
     panel.hidden = true;
     button.hidden = true;
+    try {
+      const invite = new URL(result.groupInvite);
+      if (invite.protocol === "https:" && invite.hostname === "chat.whatsapp.com" && /^\/[A-Za-z0-9]+$/.test(invite.pathname)) {
+        document.getElementById("join-parents-link").href = invite.href;
+        document.getElementById("join-parents").hidden = false;
+      }
+    } catch { /* Submission remains successful if no invite is configured. */ }
   } catch {
     status.dataset.state = "error";
     status.textContent = "We could not confirm that your form was received. Please contact us on WhatsApp before sending it again.";
