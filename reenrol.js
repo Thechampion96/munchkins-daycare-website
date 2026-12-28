@@ -17,7 +17,7 @@ const groups = [
   ["Child and parent", [["childFirst","Child’s first name"],["childLast","Child’s surname"],["parent","Parent / guardian"],["parentWhatsApp","Parents’ group WhatsApp"],["parentPhone","Other phone"]]],
   ["Person responsible for fees", [["payer","Full name"],["payerRelationship","Relationship"],["payerWhatsApp","WhatsApp"]]],
   ["Emergency contact", [["emergency","Full name"],["emergencyRelationship","Relationship"],["emergencyPhone","Phone"]]],
-  ["Returning to Munchkins", [["returnDate","Expected return date"],["nappies","Wears nappies"],["sassa","Uses SASSA grant"],["aftercare","Interested in aftercare"]]],
+  ["Returning to Munchkins", [["returnDate","Expected return date"],["nappies","Wears nappies"],["sassa","Uses SASSA grant money for school fees"],["aftercare","Interested in aftercare"]]],
   ["Health and consent", [["medicalConsent","Emergency medical consent"],["medicalNotes","Medical notes"],["acknowledgement","Fees and rules accepted"]]]
 ];
 
