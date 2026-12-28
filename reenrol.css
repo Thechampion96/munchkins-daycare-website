@@ -18,3 +18,49 @@
 #reenrol-status[data-state=error] { color:#9b322c; }
 .reenrol-form button:disabled { opacity:.65; cursor:wait; }
 @media(max-width:500px) { .reenrol-main { margin-top:24px; } .site-header nav .button { padding:9px 11px; font-size:.8rem; } }
+
+/* Returning families: focused, mobile-first layout */
+.reenrol-page { background:linear-gradient(180deg,#f7f9ff 0,#fffafd 500px,#f7fafb 100%); }
+.reenrol-page .site-header { position:relative; background:rgba(255,255,255,.94); border-bottom:1px solid var(--line); min-height:76px; padding:10px clamp(16px,4vw,36px); }
+.reenrol-page .brand { max-width:310px; }
+.reenrol-page .brand-header-image { max-height:56px; }
+.reenrol-main { width:min(760px,calc(100% - 32px)); margin:28px auto 50px; gap:22px; }
+.reenrol-intro,.reenrol-policy,.reenrol-form { border:1px solid rgba(27,92,114,.09); box-shadow:0 7px 30px rgba(18,63,82,.055); }
+.reenrol-intro { text-align:center; padding:clamp(24px,6vw,46px) clamp(18px,5vw,40px); background:linear-gradient(145deg,#fff1f8,#fff 53%,#e5f6fb); overflow:hidden; }
+.reenrol-intro .eyebrow { margin:0 auto 10px; letter-spacing:.12em; }
+.reenrol-intro h1 { max-width:590px; margin:8px auto 18px; font-size:clamp(2rem,5.7vw,3.15rem); text-wrap:balance; }
+.reenrol-intro .opening-date { display:inline-block; border-radius:999px; padding:8px 16px; background:#fff; border:1px solid #d6edf2; color:var(--teal-dark); font-weight:800; font-size:clamp(.8rem,3.3vw,1rem); margin:0 auto 8px; }
+.reenrol-intro .intro-copy { max-width:510px; margin:12px auto; color:var(--teal-dark); font-size:1.02rem; }
+.reenrol-intro .privacy-note { max-width:510px; margin:10px auto 20px; color:var(--muted); font-size:.88rem; }
+.reenrol-intro .start-form { display:inline-flex; margin:0 auto; }
+.reenrol-policy { padding:clamp(20px,4vw,30px); }
+.reenrol-policy ul { padding-left:1.25rem; }
+.reenrol-policy li::marker { color:var(--teal); }
+.reenrol-policy h3 { font-size:1.1rem; }
+.reenrol-form { background:#fff; border-radius:24px; padding:clamp(19px,4vw,32px); scroll-margin-top:20px; }
+.reenrol-form .form-title { font-size:1.6rem; margin:0; }
+.reenrol-form fieldset { padding:18px 0 24px; gap:15px; }
+.reenrol-form legend { color:var(--teal); margin-top:6px; }
+.reenrol-form .form-button { width:100%; }
+.reenrol-help { text-align:center; }
+.reenrol-help a { text-decoration:underline; color:var(--teal); }
+@media(max-width:500px){
+ .reenrol-page .site-header{ min-height:62px; }
+ .reenrol-page .brand-header-image{max-height:42px}
+ .reenrol-main{margin-top:16px}
+ .reenrol-intro .intro-copy{font-size:.98rem}
+ .reenrol-intro .start-form{width:100%;justify-content:center}
+}
+.reenrol-form [hidden] { display:none!important; }
+.review-panel { display:grid; gap:14px; scroll-margin-top:20px; }
+.review-panel h3{ font-size:1.3rem; margin:0; }
+.review-panel p{ color:var(--muted); margin:0; font-size:.95rem; }
+#review-answers{ display:grid; gap:12px; }
+#review-answers section { padding:16px; border:1px solid var(--line); background:#f9fcfd; border-radius:16px; }
+#review-answers h4{ margin:0 0 10px; color:var(--teal); }
+#review-answers dl{ display:grid; grid-template-columns:minmax(110px,1fr) minmax(0,1.1fr); gap:8px 12px; margin:0; font-size:.92rem; }
+#review-answers dt{ color:var(--muted); font-weight:700; }
+#review-answers dd{ margin:0; overflow-wrap:anywhere; white-space:pre-wrap; font-weight:800; }
+#edit-answers{ width:100%; }
+#reenrol-status[data-state=success]{ border:1px solid #b9e3cb; border-radius:16px; background:#effbf3; padding:18px; }
+@media(max-width:350px){ #review-answers dl{grid-template-columns:1fr;gap:3px} #review-answers dd{margin-bottom:8px} }

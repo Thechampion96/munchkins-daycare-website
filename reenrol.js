@@ -1,10 +1,89 @@
 const form = document.getElementById("reenrol-form");
 const status = document.getElementById("reenrol-status");
-const button = form.querySelector("button[type=submit]");
+const button = document.getElementById("review-submit");
+const panel = document.getElementById("review-panel");
+const answers = document.getElementById("review-answers");
+const note = document.getElementById("required-note");
+const edit = document.getElementById("edit-answers");
+const fields = Array.from(form.querySelectorAll("fieldset"));
+let reviewing = false;
+let submitting = false;
+let submitted = false;
+
+const groups = [
+  ["Child and parent", [["childFirst","Child’s first name"],["childLast","Child’s surname"],["parent","Parent / guardian"],["parentWhatsApp","Parents’ group WhatsApp"],["parentPhone","Other phone"]]],
+  ["Person responsible for fees", [["payer","Full name"],["payerRelationship","Relationship"],["payerWhatsApp","WhatsApp"]]],
+  ["Emergency contact", [["emergency","Full name"],["emergencyRelationship","Relationship"],["emergencyPhone","Phone"]]],
+  ["Returning to Munchkins", [["returnDate","Expected return date"],["nappies","Wears nappies"],["sassa","Uses SASSA grant"],["aftercare","Interested in aftercare"]]],
+  ["Health and consent", [["medicalConsent","Emergency medical consent"],["medicalNotes","Medical notes"],["acknowledgement","Fees and rules accepted"]]]
+];
+
+function clearStatus() {
+  status.textContent = "";
+  delete status.dataset.state;
+}
+function showReview() {
+  const values = new FormData(form);
+  answers.replaceChildren();
+  for (const [title, entries] of groups) {
+    const section = document.createElement("section");
+    const heading = document.createElement("h4");
+    heading.textContent = title;
+    section.append(heading);
+    const list = document.createElement("dl");
+    for (const [key, label] of entries) {
+      const name = document.createElement("dt");
+      const value = document.createElement("dd");
+      name.textContent = label;
+      let text = String(values.get(key) || "").trim();
+      if (key === "returnDate" && /^\d{4}-\d{2}-\d{2}$/.test(text)) {
+        const [year,month,day] = text.split("-").map(Number);
+        text = new Intl.DateTimeFormat("en-ZA", {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(year,month-1,day)));
+      }
+      value.textContent = text || "Not provided";
+      list.append(name, value);
+    }
+    section.append(list);
+    answers.append(section);
+  }
+  reviewing = true;
+  fields.forEach(field => field.hidden = true);
+  note.hidden = true;
+  panel.hidden = false;
+  button.textContent = "Confirm and submit";
+  clearStatus();
+  document.getElementById("review-title").focus();
+  panel.scrollIntoView({block:"start",behavior:"smooth"});
+}
+function showForm() {
+  if (submitting || submitted) return;
+  reviewing = false;
+  panel.hidden = true;
+  answers.replaceChildren();
+  fields.forEach(field => field.hidden = false);
+  note.hidden = false;
+  button.textContent = "Review my answers";
+  clearStatus();
+  form.querySelector("[name=childFirst]").focus();
+  form.scrollIntoView({block:"start",behavior:"smooth"});
+}
+edit.addEventListener("click", showForm);
+button.disabled = false;
 form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (!form.reportValidity()) return;
+  if (submitting || submitted) return;
+  if (!reviewing) {
+    if (form.reportValidity()) showReview();
+    return;
+  }
+  if (!form.checkValidity()) {
+    showForm();
+    form.reportValidity();
+    return;
+  }
+  submitting = true;
   button.disabled = true;
+  edit.disabled = true;
   status.dataset.state = "pending";
   status.textContent = "Sending your form…";
   try {
@@ -15,13 +94,19 @@ form.addEventListener("submit", async event => {
     });
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error("Not confirmed");
+    submitted = true;
     status.dataset.state = "success";
     status.textContent = "Thank you! Your re-enrolment form has been received.";
     form.reset();
-    button.textContent = "Form submitted";
+    answers.replaceChildren();
+    panel.hidden = true;
+    button.hidden = true;
   } catch {
     status.dataset.state = "error";
     status.textContent = "We could not confirm that your form was received. Please contact us on WhatsApp before sending it again.";
     button.disabled = false;
+    edit.disabled = false;
+  } finally {
+    submitting = false;
   }
 });
