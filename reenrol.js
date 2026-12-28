@@ -1,4 +1,6 @@
 const form = document.getElementById("reenrol-form");
+const open = document.getElementById("open-reenrolment");
+const acknowledgement = form.querySelector("[name=acknowledgement]");
 const status = document.getElementById("reenrol-status");
 const button = document.getElementById("review-submit");
 const panel = document.getElementById("review-panel");
@@ -6,6 +8,7 @@ const answers = document.getElementById("review-answers");
 const note = document.getElementById("required-note");
 const edit = document.getElementById("edit-answers");
 const fields = Array.from(form.querySelectorAll("fieldset"));
+let accepted = false;
 let reviewing = false;
 let submitting = false;
 let submitted = false;
@@ -68,10 +71,20 @@ function showForm() {
   form.scrollIntoView({block:"start",behavior:"smooth"});
 }
 edit.addEventListener("click", showForm);
-button.disabled = false;
+open.disabled = false;
+open.addEventListener("click", () => {
+  if (submitted) return;
+  accepted = true;
+  acknowledgement.value = "Yes";
+  open.setAttribute("aria-expanded","true");
+  form.hidden = false;
+  button.disabled = false;
+  form.querySelector(".form-title").focus();
+  form.scrollIntoView({block:"start",behavior:"smooth"});
+});
 form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (submitting || submitted) return;
+  if (!accepted || acknowledgement.value !== "Yes" || submitting || submitted) return;
   if (!reviewing) {
     if (form.reportValidity()) showReview();
     return;
@@ -101,6 +114,7 @@ form.addEventListener("submit", async event => {
     answers.replaceChildren();
     panel.hidden = true;
     button.hidden = true;
+    open.disabled = true;
     try {
       const invite = new URL(result.groupInvite);
       if (invite.protocol === "https:" && invite.hostname === "chat.whatsapp.com" && /^\/[A-Za-z0-9]+$/.test(invite.pathname)) {

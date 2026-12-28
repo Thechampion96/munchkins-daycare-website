@@ -68,3 +68,9 @@
 .join-parents h3{margin:0 0 8px;color:#16714d;}
 .join-parents p{margin:0 0 14px;color:var(--teal-dark);}
 .join-parents .button{width:100%;justify-content:center;background:#16714d;color:#fff;}
+.reenrol-form[hidden]{display:none!important}
+.terms-actions { margin-top:24px; padding-top:18px; border-top:1px solid var(--line); text-align:center; }
+.terms-actions p{font-size:.94rem;color:var(--muted);max-width:530px;margin:0 auto 13px;}
+.terms-actions .button{display:inline-flex;justify-content:center;min-width:min(290px,100%);}
+.terms-actions .button:disabled{opacity:.55;cursor:default;}
+@media(max-width:500px){.terms-actions .button{width:100%}}

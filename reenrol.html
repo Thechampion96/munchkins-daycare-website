@@ -8,7 +8,7 @@
 <meta name="description" content="Returning Munchkins Daycare families can complete the 2027 re-enrolment form here.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="reenrol.css?v=20261228-3">
+<link rel="stylesheet" href="reenrol.css?v=20261228-4">
 </head>
 <body class="reenrol-page">
 <header class="site-header">
@@ -22,7 +22,7 @@
     <p class="opening-date">School opens Monday, 11 January 2027</p>
     <p class="intro-copy">We are happy to welcome your child back! Please complete one form per child. We are only taking 20 children for now.</p>
     <p class="privacy-note">Your answers help us update our records, contact parents and keep children safe. Please share other people's contact details with their permission.</p>
-    <a class="button primary start-form" href="#reenrol-form">Complete re-enrolment</a>
+
   </section>
   <section class="reenrol-policy" aria-labelledby="policy-title">
     <h2 id="policy-title">2027 fees and rules</h2>
@@ -44,9 +44,14 @@
       <li><strong>Term 4:</strong> From 9 December</li>
     </ul>
     <p><strong>Our yearly break:</strong> Munchkins closes on 15 December every year and opens in the second week of January the following year. In 2027, we open on Monday, 11 January.</p>
+    <div class="terms-actions">
+      <p>By continuing, you confirm that you have read and agree to the fees, payment arrangements and daycare rules above.</p>
+      <button type="button" id="open-reenrolment" class="button primary" aria-controls="reenrol-form" aria-expanded="false" disabled>Complete re-enrolment</button>
+      <noscript><p>Please enable JavaScript to complete re-enrolment.</p></noscript>
+    </div>
   </section>
-  <form class="contact-form reenrol-form" id="reenrol-form" method="post" action="/api/reenrolment">
-    <h2 class="form-title">Re-enrolment form</h2>
+  <form class="contact-form reenrol-form" id="reenrol-form" method="post" action="/api/reenrolment" hidden>
+    <h2 class="form-title" tabindex="-1">Re-enrolment form</h2>
     <p class="reenrol-required" id="required-note">Please complete all fields marked *</p>
     <fieldset>
       <legend>1. Child and parent details</legend>
@@ -79,8 +84,9 @@
       <legend>5. Health and consent</legend>
       <label>May staff give first aid and seek emergency medical help or transport if needed? *<select name="medicalConsent" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
       <label>Any new allergies, medical conditions or medication? (If none, leave blank)<textarea name="medicalNotes" rows="4" maxlength="2000"></textarea></label>
-      <label class="reenrol-check"><input type="checkbox" name="acknowledgement" value="Yes" required><span>I have read, understood and agree to the 2027 fees, payment arrangements and daycare requirements. *</span></label>
+
     </fieldset>
+    <input type="hidden" name="acknowledgement" value="">
     <div class="reenrol-trap" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <section id="review-panel" class="review-panel" hidden aria-labelledby="review-title">
       <h3 id="review-title" tabindex="-1">Review your answers</h3>
@@ -89,7 +95,7 @@
       <button type="button" id="edit-answers" class="button secondary">Edit my answers</button>
     </section>
     <button type="submit" id="review-submit" class="button primary form-button" disabled>Review my answers</button>
-    <noscript><p>Please enable JavaScript to review and submit your re-enrolment.</p></noscript>
+
     <p id="reenrol-status" role="status" aria-live="polite"></p>
     <section class="join-parents" id="join-parents" hidden>
       <h3>Join the 2027 parents’ group</h3>
@@ -100,6 +106,6 @@
   </form>
 </main>
 <footer class="site-footer"><p>© 2027 Munchkins Daycare. All rights reserved.</p></footer>
-<script src="reenrol.js?v=20261228-3"></script>
+<script src="reenrol.js?v=20261228-4"></script>
 </body>
 </html>
