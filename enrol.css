@@ -1,0 +1,13 @@
+.new-enrol .fee-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+.fee-grid>div{padding:16px;border:1px solid #cce7e8;border-radius:16px;background:#f3fbfa;display:grid;gap:7px}
+.fee-grid span{color:#315c63;font-weight:700;font-size:.91rem}.fee-grid strong{font-size:1.65rem;color:#1d6874}
+.payment-card{border:1px solid #f2d5a3;background:#fff8e8;border-radius:18px;padding:20px;margin:24px 0 0;display:grid;gap:12px}
+.payment-card h3,.payment-card p{margin:0}.payment-card .button{width:100%;justify-content:center;text-align:center}
+.payment-card .payment-check{display:flex;align-items:flex-start;gap:12px;background:white;padding:14px;border-radius:13px;border:1px solid #e4d7bf}
+.payment-check input{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:#22777e}
+.payment-card button:disabled{opacity:.45;cursor:not-allowed}.payment-card .small{font-size:.86rem;text-align:center}
+.step-progress{display:grid;gap:6px}.step-progress p{margin:0;color:#315c63;font-weight:800;font-size:.9rem}.step-progress progress{width:100%;height:10px;border:0;border-radius:6px;accent-color:#1d7280;overflow:hidden}
+.step-buttons{display:flex;gap:12px;align-items:stretch}.step-buttons button{flex:1;justify-content:center;min-width:0}.step-hint{margin:0;color:#526970;font-size:.92rem}
+.day-options{display:flex;flex-wrap:wrap;gap:10px}.day-options label{padding:9px 10px;border:1px solid #dce7e8;border-radius:10px;font-size:.85rem}
+.field-heading{display:block;margin-bottom:10px;font-weight:900;color:#1d6874}.agreement-pages{display:grid;gap:12px}.agreement-pages details{border:1px solid #d6e5e6;border-radius:12px;padding:12px}.agreement-pages summary{font-weight:800;cursor:pointer;color:#1d6874}.agreement-pages img{max-width:100%;height:auto;margin-top:12px}.agreement-pages p{margin:0}
+@media(max-width:450px){.new-enrol .fee-grid>div{padding:12px}.fee-grid span{font-size:.78rem}.payment-card{padding:14px}.step-buttons .button{padding:12px 9px}.agreement-pages details{padding:8px}}
