@@ -22,7 +22,7 @@ function sharedFrom(data){return Object.fromEntries(sharedKeys.map(key=>[key,dat
 function restoreShared(data){for(const [key,value] of Object.entries(data||{}))form.elements[key].value=value;}
 addSibling.addEventListener("click",()=>{
   if(!submitted||submitting||!lastShared)return;
-  form.reset();restoreShared(lastShared);lastShared=null;
+  form.reset();restoreShared(lastShared);syncRelationshipControls(form);syncReturnDate(form);lastShared=null;
   submitted=false;reviewing=false;accepted=true;acknowledgement.value="Yes";
   siblingActions.hidden=true; siblingPrefill.hidden=false;
   document.getElementById("join-parents").hidden=true;

@@ -81,3 +81,6 @@
 .sibling-actions{text-align:center}
 .sibling-actions .button{width:100%;justify-content:center}
 .sibling-details[hidden],.sibling-actions[hidden]{display:none!important}
+
+.relationship-control,.return-date-control {display:grid;gap:12px}
+.relationship-control [hidden],.return-date-control [hidden]{display:none!important}

@@ -8,7 +8,7 @@
 <meta name="description" content="Returning Munchkins Daycare families can complete the 2027 re-enrolment form here.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="reenrol.css?v=20261228-6">
+<link rel="stylesheet" href="reenrol.css?v=20261228-7">
 </head>
 <body class="reenrol-page">
 <header class="site-header">
@@ -65,18 +65,18 @@
     <fieldset>
       <legend>2. Person responsible for fees</legend>
       <label>Full name *<input name="payer" maxlength="140" required></label>
-      <label>Relationship to child *<input name="payerRelationship" maxlength="80" required></label>
+      <div class="relationship-control" data-relationship><label>Relationship to child *<select data-rel-choice required><option value="">Choose relationship</option><option>Mother</option><option>Father</option><option>Grandmother</option><option>Grandfather</option><option>Aunt</option><option>Uncle</option><option>Brother</option><option>Sister</option><option>Legal guardian</option><option>Other family member</option><option>Friend</option><option value="__custom__">Not listed</option></select></label><label data-rel-custom-wrap hidden>Please type the relationship<input data-rel-custom type="text" maxlength="80" disabled></label><input type="hidden" name="payerRelationship" data-rel-value></div>
       <label>WhatsApp number *<input name="payerWhatsApp" type="tel" maxlength="25" required></label>
     </fieldset>
     <fieldset>
       <legend>3. Emergency contact</legend>
       <label>Full name *<input name="emergency" maxlength="140" required></label>
-      <label>Relationship to child *<input name="emergencyRelationship" maxlength="80" required></label>
+      <div class="relationship-control" data-relationship><label>Relationship to child *<select data-rel-choice required><option value="">Choose relationship</option><option>Mother</option><option>Father</option><option>Grandmother</option><option>Grandfather</option><option>Aunt</option><option>Uncle</option><option>Brother</option><option>Sister</option><option>Legal guardian</option><option>Other family member</option><option>Friend</option><option value="__custom__">Not listed</option></select></label><label data-rel-custom-wrap hidden>Please type the relationship<input data-rel-custom type="text" maxlength="80" disabled></label><input type="hidden" name="emergencyRelationship" data-rel-value></div>
       <label>Phone number *<input name="emergencyPhone" type="tel" maxlength="25" required></label>
     </fieldset>
     <fieldset>
       <legend>4. Returning to Munchkins</legend>
-      <label>Expected return date in January *<input name="returnDate" type="date" min="2027-01-11" max="2027-01-31" required></label>
+      <div class="return-date-control" data-return-date><label>When is your child coming back? *<select id="return-date-choice" required><option value="opening" selected>Coming back on 11 January 2027</option><option value="other">Coming back on another date</option></select></label><label id="return-date-other" hidden>Choose a return date in January *<input name="returnDate" type="date" min="2027-01-11" max="2027-01-31" value="2027-01-11" required></label></div>
       <label>Does your child wear nappies? *<select name="nappies" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
       <label>Do you use SASSA grant money to pay your child's school fees? *<select name="sassa" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
       <label>Are you interested in aftercare from 16:00 to 18:00 for R250? *<small>R250 for Munchkins children. R350 for other children. We will only offer aftercare if enough parents are interested. We will let you know.</small><select name="aftercare" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
@@ -108,6 +108,7 @@
   </form>
 </main>
 <footer class="site-footer"><p>© 2027 Munchkins Daycare. All rights reserved.</p></footer>
-<script src="reenrol.js?v=20261228-6"></script>
+<script src="relationship-controls.js?v=1"></script>
+<script src="reenrol.js?v=20261228-7"></script>
 </body>
 </html>
