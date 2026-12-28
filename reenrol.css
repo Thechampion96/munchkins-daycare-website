@@ -1,0 +1,20 @@
+.reenrol-main { width:min(720px, calc(100% - 32px)); margin:40px auto 60px; display:grid; gap:20px; }
+.reenrol-intro,.reenrol-policy { border-radius:24px; background:white; padding:clamp(18px,4vw,32px); }
+.reenrol-intro h1 { font-size:clamp(2rem,7vw,3.2rem); line-height:1.13; margin:8px 0 18px; }
+.reenrol-intro p,.reenrol-policy p,.reenrol-policy li { line-height:1.6; margin:10px 0; }
+.reenrol-policy h2 { font-size:1.55rem; margin:0 0 16px; }
+.reenrol-policy ul { padding-left:22px; }
+.reenrol-policy h3 { margin:24px 0 4px; }
+.reenrol-form { width:100%; min-width:0; }
+.reenrol-form fieldset { border:0; padding:12px 0 20px; margin:0; display:grid; gap:15px; border-bottom:1px solid #dce4df; min-width:0; }
+.reenrol-form legend { display:block; font-weight:800; font-size:1.15rem; margin-bottom:12px; padding:0; }
+.reenrol-form small { font-weight:400; line-height:1.5; }
+.reenrol-form .reenrol-check { display:flex; flex-direction:row; gap:10px; align-items:flex-start; line-height:1.5; }
+.reenrol-form .reenrol-check input { width:20px; height:20px; flex:0 0 20px; margin-top:3px; }
+.reenrol-trap { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+.reenrol-required,.reenrol-help { font-size:.88rem; }
+#reenrol-status { font-weight:800; margin:0; }
+#reenrol-status[data-state=success] { color:#16714d; }
+#reenrol-status[data-state=error] { color:#9b322c; }
+.reenrol-form button:disabled { opacity:.65; cursor:wait; }
+@media(max-width:500px) { .reenrol-main { margin-top:24px; } .site-header nav .button { padding:9px 11px; font-size:.8rem; } }
