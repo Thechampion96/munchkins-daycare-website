@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Munchkins Daycare | Re-enrolment 2027</title>
+<meta name="description" content="Returning Munchkins Daycare families can complete the 2027 re-enrolment form here.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="reenrol.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Munchkins Daycare home"><img class="brand-header-image" src="assets/munchkins-daycare-header.png" alt="Munchkins Daycare"></a>
+  <nav aria-label="Main navigation"><a class="button secondary" href="index.html">Back to home</a></nav>
+</header>
+<main class="reenrol-main">
+  <section class="reenrol-intro">
+    <p class="eyebrow">Returning families · 2027</p>
+    <h1>Welcome back to Munchkins!</h1>
+    <p>School opens on <strong>Monday, 11 January 2027.</strong> Please complete one form per returning child. We are only taking 20 children for now.</p>
+    <p>We will use your answers to update our daycare records, contact parents and keep children safe. Please provide contact details with the person's permission.</p>
+    <p><strong>Have you already completed the 2027 form?</strong> You do not need to complete it again.</p>
+    <p>New to Munchkins? <a href="index.html#contact">Contact us about enrolling.</a></p>
+  </section>
+  <section class="reenrol-policy" aria-labelledby="policy-title">
+    <h2 id="policy-title">2027 fees and rules</h2>
+    <ul>
+      <li>December and January fees must be paid before your child returns. If your child does not return in January, you will lose the spot and need to register again.</li>
+      <li>R600 in January; R700 from the end of February. Children wearing nappies pay an extra R50 per month.</li>
+      <li>R50 per child per term towards wipes and toilet paper.</li>
+      <li>Fees are due by month-end. Parents using a SASSA grant must pay by the 7th of the following month.</li>
+      <li>Full monthly fees are payable during holidays, public holidays, absences and December.</li>
+      <li>Please give one calendar month's written notice when withdrawing your child.</li>
+      <li>Operating hours: 06:30–16:45. Please send water, not juice.</li>
+    </ul>
+    <h3>2027 school holidays</h3>
+    <p>20 March–5 April; 26 June–19 July; 23 September–4 October; from 9 December. Munchkins follows public school holidays and public holidays, except that we open on 11 January.</p>
+  </section>
+  <form class="contact-form reenrol-form" id="reenrol-form" method="post" action="/api/reenrolment">
+    <p class="reenrol-required">Fields marked * are required.</p>
+    <fieldset>
+      <legend>1. Child and parent details</legend>
+      <label>Child's first name *<input name="childFirst" maxlength="100" required></label>
+      <label>Child's surname *<input name="childLast" maxlength="100" required></label>
+      <label>Parent / guardian's full name *<input name="parent" autocomplete="name" maxlength="140" required></label>
+      <label>WhatsApp number for the parents' group *<input name="parentWhatsApp" type="tel" autocomplete="tel" maxlength="25" required></label>
+      <label>Parent's phone number (if different)<input name="parentPhone" type="tel" maxlength="25"></label>
+    </fieldset>
+    <fieldset>
+      <legend>2. Person responsible for fees</legend>
+      <label>Full name *<input name="payer" maxlength="140" required></label>
+      <label>Relationship to child *<input name="payerRelationship" maxlength="80" required></label>
+      <label>WhatsApp number *<input name="payerWhatsApp" type="tel" maxlength="25" required></label>
+    </fieldset>
+    <fieldset>
+      <legend>3. Emergency contact</legend>
+      <label>Full name *<input name="emergency" maxlength="140" required></label>
+      <label>Relationship to child *<input name="emergencyRelationship" maxlength="80" required></label>
+      <label>Phone number *<input name="emergencyPhone" type="tel" maxlength="25" required></label>
+    </fieldset>
+    <fieldset>
+      <legend>4. Returning to Munchkins</legend>
+      <label>Expected return date in January *<input name="returnDate" type="date" min="2027-01-11" max="2027-01-31" required></label>
+      <label>Does your child wear nappies? *<select name="nappies" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
+      <label>Will you be using a SASSA grant to pay your child's school fees? *<select name="sassa" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
+      <label>Are you interested in aftercare from 16:00 to 18:00 for R250? *<small>R250 for Munchkins children. R350 for other children. We will only offer aftercare if enough parents are interested. We will let you know.</small><select name="aftercare" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>5. Health and consent</legend>
+      <label>May staff give first aid and seek emergency medical help or transport if needed? *<select name="medicalConsent" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
+      <label>Any new allergies, medical conditions or medication? (If none, leave blank)<textarea name="medicalNotes" rows="4" maxlength="2000"></textarea></label>
+      <label class="reenrol-check"><input type="checkbox" name="acknowledgement" value="Yes" required><span>I have read, understood and agree to the 2027 fees, payment arrangements and daycare requirements. *</span></label>
+    </fieldset>
+    <div class="reenrol-trap" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <button type="submit" class="button primary form-button">Submit re-enrolment</button>
+    <p id="reenrol-status" role="status" aria-live="polite"></p>
+    <p class="reenrol-help">Having trouble? <a href="https://forms.gle/dTcQVHRwJEVH1ZYdA">Open the original form</a> or <a href="https://wa.me/27653811958">message us on WhatsApp</a>.</p>
+  </form>
+</main>
+<footer class="site-footer"><p>© 2027 Munchkins Daycare. All rights reserved.</p></footer>
+<script src="reenrol.js"></script>
+</body>
+</html>
