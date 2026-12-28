@@ -12,6 +12,26 @@ let accepted = false;
 let reviewing = false;
 let submitting = false;
 let submitted = false;
+const siblingActions = document.getElementById("sibling-actions");
+const addSibling = document.getElementById("add-sibling");
+const finishFamily = document.getElementById("finish-family");
+const siblingPrefill = document.getElementById("sibling-prefill");
+const sharedKeys = ["parent","parentWhatsApp","parentPhone","payer","payerRelationship","payerWhatsApp","emergency","emergencyRelationship","emergencyPhone","returnDate","sassa"];
+let lastShared = null;
+function sharedFrom(data){return Object.fromEntries(sharedKeys.map(key=>[key,data.get(key)||""]));}
+function restoreShared(data){for(const [key,value] of Object.entries(data||{}))form.elements[key].value=value;}
+addSibling.addEventListener("click",()=>{
+  if(!submitted||submitting||!lastShared)return;
+  form.reset();restoreShared(lastShared);lastShared=null;
+  submitted=false;reviewing=false;accepted=true;acknowledgement.value="Yes";
+  siblingActions.hidden=true; siblingPrefill.hidden=false;
+  document.getElementById("join-parents").hidden=true;
+  document.getElementById("join-parents-link").removeAttribute("href");
+  button.hidden=false;button.disabled=false;edit.disabled=false;open.disabled=false;
+  showForm();
+});
+finishFamily.addEventListener("click",()=>{if(submitted){lastShared=null;siblingActions.hidden=true;}});
+
 
 const groups = [
   ["Child and parent", [["childFirst","Child’s first name"],["childLast","Child’s surname"],["parent","Parent / guardian"],["parentWhatsApp","Parents’ group WhatsApp"],["parentPhone","Other phone"]]],
@@ -95,6 +115,7 @@ form.addEventListener("submit", async event => {
     return;
   }
   submitting = true;
+  const data = new FormData(form);
   button.disabled = true;
   edit.disabled = true;
   status.dataset.state = "pending";
@@ -102,14 +123,17 @@ form.addEventListener("submit", async event => {
   try {
     const response = await fetch(form.action, {
       method:"POST",
-      body:new URLSearchParams(new FormData(form)),
+      body:new URLSearchParams(data),
       headers:{Accept:"application/json"}
     });
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error("Not confirmed");
     submitted = true;
+    lastShared = sharedFrom(data);
+    siblingActions.hidden = false; siblingPrefill.hidden = true;
     status.dataset.state = "success";
     status.textContent = "Thank you! Your re-enrolment form has been received.";
+    status.scrollIntoView({block:"center",behavior:"smooth"});
     form.reset();
     answers.replaceChildren();
     panel.hidden = true;

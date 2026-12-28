@@ -8,7 +8,7 @@
 <meta name="description" content="Returning Munchkins Daycare families can complete the 2027 re-enrolment form here.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="reenrol.css?v=20261228-4">
+<link rel="stylesheet" href="reenrol.css?v=20261228-6">
 </head>
 <body class="reenrol-page">
 <header class="site-header">
@@ -20,7 +20,7 @@
     <p class="eyebrow">Returning families · 2027</p>
     <h1>Welcome back to Munchkins!</h1>
     <p class="opening-date">School opens Monday, 11 January 2027</p>
-    <p class="intro-copy">We are happy to welcome your child back! Please complete one form per child. We are only taking 20 children for now.</p>
+    <p class="intro-copy">We are happy to welcome your child back! Please complete one form per child. You can add another child after sending the first form. We are only taking 20 children for now.</p>
     <p class="privacy-note">Your answers help us update our records, contact parents and keep children safe. Please share other people's contact details with their permission.</p>
 
   </section>
@@ -52,6 +52,7 @@
   </section>
   <form class="contact-form reenrol-form" id="reenrol-form" method="post" action="/api/reenrolment" hidden>
     <h2 class="form-title" tabindex="-1">Re-enrolment form</h2>
+    <p id="sibling-prefill" class="sibling-details" hidden>We have kept the parent, fee payer and emergency contact details. Please enter the next child’s details and check that the shared information is correct.</p>
     <p class="reenrol-required" id="required-note">Please complete all fields marked *</p>
     <fieldset>
       <legend>1. Child and parent details</legend>
@@ -97,6 +98,7 @@
     <button type="submit" id="review-submit" class="button primary form-button" disabled>Review my answers</button>
 
     <p id="reenrol-status" role="status" aria-live="polite"></p>
+    <section id="sibling-actions" class="sibling-actions" hidden><h3>Do you have another child to re-enrol?</h3><p>Use the same family details and enter your next child’s information.</p><button type="button" id="add-sibling" class="button primary">Add another child</button><button type="button" id="finish-family" class="button secondary">Finish</button></section>
     <section class="join-parents" id="join-parents" hidden>
       <h3>Join the 2027 parents’ group</h3>
       <p>Your re-enrolment has been received. Tap below to request to join our WhatsApp group. We will review your request.</p>
@@ -106,6 +108,6 @@
   </form>
 </main>
 <footer class="site-footer"><p>© 2027 Munchkins Daycare. All rights reserved.</p></footer>
-<script src="reenrol.js?v=20261228-5"></script>
+<script src="reenrol.js?v=20261228-6"></script>
 </body>
 </html>
