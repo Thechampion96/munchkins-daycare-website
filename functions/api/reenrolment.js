@@ -5,8 +5,8 @@ const ACK="I have read, understood and agree to the 2027 fees, payment arrangeme
 const OPTIONAL=new Set(["parentPhone","medicalNotes"]);
 const PHONES=new Set(["parentWhatsApp","parentPhone","payerWhatsApp","emergencyPhone"]);
 const CHOICES=new Set(["nappies","sassa","aftercare","medicalConsent"]);
-function reply(ok,status){return Response.json({ok},{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});}
-export async function onRequestPost({request}) {
+function reply(ok,status,groupInvite){return Response.json({ok,...(groupInvite?{groupInvite}:{})},{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});}
+export async function onRequestPost({request,env}) {
   // No logging, local database or analytics for this data.
   const origin=request.headers.get("Origin");
   if(origin !== new URL(request.url).origin)return reply(false,403);
@@ -37,6 +37,11 @@ export async function onRequestPost({request}) {
     const response=await fetch(ACTION,{method:"POST",body:payload,redirect:"follow",headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:AbortSignal.timeout(12000)});
     const html=await response.text();
     if(!response.ok||!/Your response has been recorded/i.test(html))return reply(false,502);
-    return reply(true,200);
+    let invite;
+    try {
+      const url=new URL(env?.MUNCHKINS_PARENT_GROUP_INVITE);
+      if(url.protocol==="https:" && url.hostname==="chat.whatsapp.com" && /^\/[A-Za-z0-9]+$/.test(url.pathname)) invite=url.href;
+    } catch {}
+    return reply(true,200,invite);
   }catch{return reply(false,502);}
 }
