@@ -12,4 +12,4 @@ export function parseTotals(csv){
  if(g.every(Number.isSafeInteger)&&g.every(v=>v>=0)&&groups.baby.held+groups.big.held===held&&groups.baby.open+groups.big.open===available&&Number.isSafeInteger(waiting)&&waiting>=0)return {target,available,held,confirmed,show:show==='Yes',review,groups,waiting};
  return {target,available,held,confirmed,show:show==='Yes',review};
 }
-export async function onRequestGet(){try{const r=await fetch(SOURCE,{redirect:'follow',signal:AbortSignal.timeout(10000)});if(!r.ok)return reply({ok:false},502);const csv=await r.text();if(csv.length>10000)return reply({ok:false},502);const data=parseTotals(csv);return data?reply({ok:true,...data}):reply({ok:false},503);}catch{return reply({ok:false},503);}}
+export async function onRequestGet(){try{const r=await fetch(SOURCE+'&v='+Math.floor(Date.now()/60000),{redirect:'follow',cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)return reply({ok:false},502);const csv=await r.text();if(csv.length>10000)return reply({ok:false},502);const data=parseTotals(csv);return data?reply({ok:true,...data}):reply({ok:false},503);}catch{return reply({ok:false},503);}}
