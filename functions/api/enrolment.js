@@ -6,7 +6,7 @@ const PHONES=new Set(['parentWhatsApp','parentPhone','payerWhatsApp','emergencyP
 const asDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
 const reply=(ok,status)=>Response.json({ok},{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 export function buildPayload(form,fields=FIELDS){
- if(form.get('website')||form.getAll('registrationPaid').length!==1||form.get('registrationPaid')!=='Yes')return null;
+ if(form.get('website')||form.getAll('registrationPaid').length!==1||!['Yes','Priority'].includes(form.get('registrationPaid')))return null;
  const body=new URLSearchParams();let dob,start;
  for(const [k,f] of Object.entries(fields)){
   let vs=form.getAll(k).map(v=>v.trim()).filter(Boolean);if(k!=='days'&&vs.length>1||f.required&&!vs.length||new Set(vs).size!==vs.length)return null;
@@ -23,7 +23,8 @@ export function buildPayload(form,fields=FIELDS){
    else body.append(id,v);
   }
  }
- if(!dob||!start||start<'2027-01-11'||dob>=start)return null;return body;
+ if(!dob||!start||start<'2027-01-11'||dob>=start)return null;
+ body.set('entry.1695341576',form.get('registrationPaid')==='Priority'?'Will pay R250 by the end of this week if offered a place':'Paid R250');return body;
 }
 export async function onRequestPost({request}){
  if(request.headers.get('Origin')!==new URL(request.url).origin)return reply(false,403);
