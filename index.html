@@ -191,9 +191,10 @@
           <h2 id="enquiry-heading">Limited places for January</h2>
           <a class="enquiry-rating" href="https://share.google/vHhCoQUPc4rWcp6dv"><span class="rating-stars" aria-hidden="true">★★★★★</span><strong>4.8/5 Google rating</strong><span class="rating-location">Fisantekraal</span></a>
           <p id="enquiry-capacity">We are holding places for returning children until 5 January.</p>
+          <p class="enquiry-note" id="enquiry-loading" aria-live="polite">Checking open places…</p>
           <div id="enquiry-ages" class="enquiry-ages" aria-live="polite" hidden>
-            <div class="enquiry-age"><b>2–3 years</b><strong id="baby-held">–</strong><small>Held or confirmed</small><span class="open" id="baby-open">– open places</span></div>
-            <div class="enquiry-age"><b>4–5 years</b><strong id="big-held">–</strong><small>Held or confirmed</small><span class="open" id="big-open">– open places</span></div>
+            <div class="enquiry-age"><b>2–3 years</b><strong id="baby-held">–</strong><small>Children expected</small><span class="open" id="baby-open">– open places</span></div>
+            <div class="enquiry-age"><b>4–5 years</b><strong id="big-held">–</strong><small>Children expected</small><span class="open" id="big-open">– open places</span></div>
           </div>
           <div class="enquiry-wait" id="enquiry-wait" aria-live="polite"><b>Priority waiting list</b><span id="enquiry-wait-value">Open for applications</span></div>
           <div class="enquiry-info">
@@ -205,7 +206,7 @@
               <p class="enquiry-fees"><span>R700 / month</span><span>R250 registration</span></p>
             </div>
             <div>
-              <p id="enquiry-payment">Waiting list is free. If offered a place, pay R250 by 3 January to secure it.</p>
+              <p id="enquiry-payment">Join the waiting list for free. If we offer you a place, pay R250 by 3 January to keep it.</p>
               <a class="button primary" id="enquiry-open" href="/enrol?priority=1">Join the priority waiting list</a>
               <a class="button primary enquiry-paid" href="/enrol" id="enquiry-paid">Already paid? Complete enrolment</a><p class="enquiry-note enquiry-paid-note" id="enquiry-paid-note">Only if we offered your child a place.</p>
             </div>
@@ -222,17 +223,17 @@
       function active(){return Date.now()<=phaseEnd&&(state?state.show:true)}
       function view(){const on=active(),direct=location.hash==='#enquiries';section.hidden=!on&&!direct;section.style.display=section.hidden?'none':'';document.body.classList.toggle('jan-campaign',on);if(nav)nav.href=on?'/#enquiries':'/enrol';if(hero){hero.href=on?'#enquiries':'/enrol';hero.textContent=on?'Check space & enrol':'Enrol your child';}by('enquiry-heading').textContent=on?(state?'Only '+state.target+' places for January':'Limited places for January'):'New parent enquiries';
         const day=new Date(review+'T12:00:00+02:00').toLocaleDateString('en-ZA',{day:'numeric',month:'long',timeZone:'Africa/Johannesburg'});
-        by('enquiry-capacity').textContent=on?(Date.now()<=deadline?'Returning places held until '+day+'.':'Returning places are being reviewed.'):'Tell us when you would like your child to start. We will contact you to confirm availability.';
-        by('enquiry-ages').hidden=!on||!state||!state.groups;by('enquiry-wait').hidden=!on;
-        if(on&&state&&state.groups){for(const k of ['baby','big']){by(k+'-held').textContent=state.groups[k].held;by(k+'-open').textContent=state.groups[k].open+' open '+(state.groups[k].open===1?'place':'places');}}
-        by('enquiry-wait-value').textContent=on&&state&&Number.isInteger(state.waiting)&&state.waiting>0?state.waiting+' '+(state.waiting===1?'child waiting':'children waiting'):'Open for applications';
-        by('enquiry-payment').textContent=Date.now()<=new Date('2027-01-03T23:59:59+02:00').getTime()?'Waiting list is free. If offered a place, pay R250 by 3 January to secure it.':'Waiting list is free. Pay R250 only once we offer your child a place.';
+        by('enquiry-capacity').textContent=on?(Date.now()<=deadline?'Returning parents must confirm by '+day+'.':'Returning places are being reviewed.'):'Tell us when you would like your child to start. We will contact you to confirm availability.';
+        by('enquiry-loading').hidden=!on||!!(state&&state.groups);by('enquiry-ages').hidden=!on||!state||!state.groups;by('enquiry-wait').hidden=!on;
+        if(on&&state&&state.groups){for(const k of ['baby','big']){by(k+'-held').textContent=state.groups[k].held;by(k+'-open').textContent=state.groups[k].open===0?'No open places':state.groups[k].open+' open '+(state.groups[k].open===1?'place':'places');}}
+        by('enquiry-wait-value').textContent=on&&state&&Number.isInteger(state.waiting)&&state.waiting>=0?state.waiting+' '+(state.waiting===1?'child waiting':'children waiting'):'Open for applications';
+        by('enquiry-payment').textContent=Date.now()<=new Date('2027-01-03T23:59:59+02:00').getTime()?'Join the waiting list for free. If we offer you a place, pay R250 by 3 January to keep it.':'Waiting list is free. Pay R250 only once we offer your child a place.';
         by('enquiry-deadline').hidden=!on;by('enquiry-deadline').textContent=Date.now()<opening?'School opens 11 January · 06:30':'School is open';
         by('enquiry-paid').hidden=!on;by('enquiry-paid-note').hidden=!on;by('enquiry-paid').style.display=on?'':'none';by('enquiry-open').href=on?'/enrol?priority=1':'/enrol';by('enquiry-open').textContent=on?'Join the priority waiting list':'Complete enrolment';
         tick();
       }
       function tick(){const ms=opening-Date.now(),show=active()&&ms>0,clock=by('enquiry-countdown');clock.hidden=!show;clock.style.display=show?'grid':'none';if(!show)return;const t=Math.floor(ms/1000);for(const [id,n] of [['enq-days',Math.floor(t/86400)],['enq-hours',Math.floor(t/3600)%24],['enq-minutes',Math.floor(t/60)%60],['enq-seconds',t%60]])by(id).textContent=String(n).padStart(2,'0');}
-      async function sync(){try{const r=await fetch('/api/availability',{cache:'no-store'});if(!r.ok)throw Error();const x=await r.json();if(!x.ok||!Number.isInteger(x.target)||!Number.isInteger(x.available)||!Number.isInteger(x.held)||x.target<1||x.target>35||x.available<0||x.held!==x.target-x.available||typeof x.show!=='boolean'||!/^\d{4}-\d{2}-\d{2}$/.test(x.review))throw Error();state=x;review=x.review;deadline=new Date(review+'T23:59:59+02:00').getTime();}catch{state=null;}view();}
+      async function sync(){try{const r=await fetch('/api/availability',{cache:'no-store'});if(!r.ok)throw Error();const x=await r.json();if(!x.ok||!Number.isInteger(x.target)||!Number.isInteger(x.available)||!Number.isInteger(x.held)||x.target<1||x.target>35||x.available<0||(!Number.isInteger(x.held)||x.held<0||x.available>Math.max(0,x.target-x.held))||typeof x.show!=='boolean'||!/^\d{4}-\d{2}-\d{2}$/.test(x.review))throw Error();state=x;review=x.review;deadline=new Date(review+'T23:59:59+02:00').getTime();}catch{state=null;}view();}
       window.addEventListener('hashchange',view);view();sync();setInterval(tick,1000);setInterval(sync,60000);
       if('IntersectionObserver' in window){new IntersectionObserver(entries=>document.body.classList.toggle('campaign-in-view',entries[0].isIntersecting),{threshold:0}).observe(section);}
     })();
