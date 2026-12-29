@@ -189,8 +189,8 @@
           <p id="enquiry-capacity">We are holding places for returning children until 5 January.</p>
           <p class="enquiry-note" id="enquiry-loading" aria-live="polite">Checking open places…</p>
           <div id="enquiry-ages" class="enquiry-ages" aria-live="polite" hidden>
-            <div class="enquiry-age"><b>2–3 years</b><strong id="baby-held">–</strong><small>Children expected</small><span class="open" id="baby-open">– open places</span></div>
-            <div class="enquiry-age"><b>4–5 years</b><strong id="big-held">–</strong><small>Children expected</small><span class="open" id="big-open">– open places</span></div>
+            <div class="enquiry-age"><b>2–3 years</b><strong id="baby-held">–</strong><small>Places reserved</small><span class="open" id="baby-open">– open places</span></div>
+            <div class="enquiry-age"><b>4–5 years</b><strong id="big-held">–</strong><small>Places reserved</small><span class="open" id="big-open">– open places</span></div>
           </div>
           <div class="enquiry-wait" id="enquiry-wait" aria-live="polite"><b>Priority waiting list</b><span id="enquiry-wait-value">Open for applications</span></div>
           <div class="enquiry-info">
@@ -214,7 +214,7 @@
       const by=id=>document.getElementById(id),section=by('enquiries');
       const nav=document.querySelector('.site-nav a[href="/#enquiries"]'),hero=document.querySelector('.hero-actions a[href="#enquiries"]');
       // Verified snapshot of the totals-only sheet; used only if the live feed is temporarily unavailable today.
-      const snapshot={ok:true,target:20,available:0,held:21,show:true,review:'2027-01-05',groups:{baby:{held:15,open:0},big:{held:6,open:0}},waiting:4};
+      const snapshot={ok:true,target:20,available:1,held:19,show:true,review:'2027-01-05',groups:{baby:{held:13,open:0},big:{held:6,open:1}},waiting:4};
       const snapshotExpiry=new Date('2026-12-29T23:59:59+02:00').getTime();
       let review='2027-01-05',deadline=new Date(review+'T23:59:59+02:00').getTime(),state=Date.now()<=snapshotExpiry?snapshot:null;
       const opening=new Date('2027-01-11T06:30:00+02:00').getTime();
