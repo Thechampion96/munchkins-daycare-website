@@ -46,3 +46,41 @@
  });
  form.elements.whatsapp.addEventListener('input',()=>form.elements.whatsapp.setCustomValidity(''));
 })();
+
+// Use only the existing public aggregate endpoint. Never expose student records.
+(() => {
+ const by=id=>document.getElementById(id);
+ const status=by('return-availability-status'), card=by('return-availability');
+ const counts=by('return-availability-counts'), chip=by('return-live-chip'), refresh=by('return-refresh');
+ let pending=false;
+ const validInt=n=>Number.isInteger(n)&&n>=0;
+ const openText=n=>n===0?'No open places':n+' open '+(n===1?'place':'places');
+ async function updateAvailability(){
+  if(pending)return;pending=true;refresh.disabled=true;
+  try{
+   const res=await fetch('/api/availability',{cache:'no-store'});
+   if(!res.ok)throw new Error('Unavailable');
+   const x=await res.json();
+   if(!x.ok)throw new Error('Unavailable');
+   if(!x.show){card.hidden=true;return;}
+   const groups=x.groups;
+   if(!validInt(x.target)||x.target<1||x.target>35||!validInt(x.available)||!validInt(x.held)||x.available+x.held!==x.target||!validInt(x.waiting)||!groups||!['baby','big'].every(k=>validInt(groups[k]?.open)&&validInt(groups[k]?.held))||groups.baby.open+groups.big.open!==x.available||groups.baby.held+groups.big.held!==x.held)throw new Error('Invalid totals');
+   by('reenrol-target').textContent=x.target;
+   by('return-open').textContent=x.available;
+   by('return-open-label').textContent=x.available===1?'open place':'open places';
+   for(const key of ['baby','big']){
+    by('return-'+key+'-open').textContent=openText(groups[key].open);
+    by('return-'+key+'-held').textContent=groups[key].held+' '+(groups[key].held===1?'place reserved':'places reserved');
+   }
+   by('return-waiting').textContent=x.waiting;
+   card.hidden=false;counts.hidden=false;chip.hidden=false;status.hidden=true;
+  } catch {
+   // Do not present stale or invented availability as live.
+   card.hidden=false;counts.hidden=true;chip.hidden=true;status.hidden=false;
+   status.textContent='We could not check the places right now. Please try Refresh places.';
+  } finally {pending=false;refresh.disabled=false;}
+ }
+ refresh.addEventListener('click',updateAvailability);
+ updateAvailability();setInterval(()=>{if(!document.hidden)updateAvailability();},60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateAvailability();});
+})();

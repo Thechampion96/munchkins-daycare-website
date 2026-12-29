@@ -99,3 +99,20 @@
 @media(max-width:500px){.return-plan-actions{grid-template-columns:1fr}.return-plan-actions .button{font-size:.95rem}}
 .reenrol-policy[hidden]{display:none!important}
 .return-question{font-size:clamp(1.15rem,4vw,1.45rem);line-height:1.35;margin:20px auto 0;max-width:480px;color:var(--teal-dark)}
+
+.return-availability{max-width:550px;margin:24px auto 0;border:1px solid #b7e3e2;border-radius:18px;background:#f3fffc;padding:16px;text-align:center;color:var(--teal-dark)}
+.return-availability[hidden],.return-availability [hidden]{display:none!important}
+.return-availability h2{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:1.18rem}
+.live-chip{display:inline-flex;align-items:center;gap:5px;background:#daffe8;color:#12613b;border-radius:99px;padding:4px 8px;font-size:.72rem;font-weight:800}
+.live-chip::before{content:"";width:7px;height:7px;background:#1b9956;border-radius:50%}
+.return-availability .return-open-total{margin:10px 0;font-size:1.05rem;font-weight:750}
+.return-open-total strong{font-size:2.3rem;line-height:1;color:#117150;vertical-align:middle}
+.return-age-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.return-age{display:grid;gap:5px;padding:12px 5px;border:1px solid #cde6e6;background:#fff;border-radius:12px}
+.return-age h3{margin:0;font-size:.93rem}.return-age strong{color:#117150;font-size:1.1rem}.return-age small{font-size:.77rem;color:var(--muted)}
+.return-availability .return-wait{border-radius:10px;border:1px solid #f1d078;background:#fff6d5;padding:8px;margin:10px 0;font-size:.92rem}
+.return-availability .return-wait strong{font-size:1.2rem;color:#664800}
+.return-availability .return-availability-note{font-size:.82rem;line-height:1.45;margin:8px 0}
+.return-refresh{padding:6px 12px;font-size:.8rem}
+#return-availability-status{font-size:.8rem;color:var(--muted);margin:6px 0}
+@media(max-width:500px){.return-availability{padding:12px;margin-top:18px}.return-age{padding:9px 4px}.return-open-total strong{font-size:1.9rem}}
