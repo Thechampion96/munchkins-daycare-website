@@ -104,7 +104,38 @@
     </header>
 
     <main>
-      <section id="home" class="hero">
+      <style>
+      .enquiry-top{max-width:1180px;margin:20px auto 0;padding:0 18px;scroll-margin-top:110px}.enquiry-card{display:grid;grid-template-columns:1.05fr .95fr;border-radius:26px;overflow:hidden;background:#e8f6f0;border:1px solid #cce9da;box-shadow:0 12px 28px #234d3920}.enquiry-copy{padding:clamp(24px,4vw,46px);align-self:center}.enquiry-copy h2{font-size:clamp(28px,4vw,44px);line-height:1.12;margin:4px 0 14px;letter-spacing:-.02em;color:#24443b}.enquiry-copy p{margin:10px 0}.enquiry-photo{position:relative;min-height:325px}.enquiry-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.enquiry-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:440px;margin:14px 0}.enquiry-clock div{background:#fff;border:1px solid #d6e9e1;border-radius:12px;padding:9px 3px;text-align:center;min-width:0}.enquiry-clock strong{display:block;font:700 clamp(20px,3vw,28px) system-ui;color:#296855;font-variant-numeric:tabular-nums}.enquiry-clock small{display:block;font-size:11px;color:#4d655c}.enquiry-note{font-size:14px;color:#49635c}.enquiry-form-panel{grid-column:1/-1;padding:0 24px 18px}.enquiry-form-panel[hidden]{display:none}.enquiry-form-panel iframe{width:100%;height:1240px;border:0;border-radius:14px;background:white}@media(max-width:720px){.enquiry-top{padding:0 12px;margin:12px auto 0}.enquiry-card{grid-template-columns:1fr;border-radius:19px}.enquiry-photo{min-height:160px;grid-row:1}.enquiry-copy{padding:20px}.enquiry-clock{margin:10px 0}.enquiry-form-panel{padding:0 10px 15px}.enquiry-form-panel iframe{height:1300px}}
+    </style>
+    <section id="enquiries" class="enquiry-top" aria-labelledby="enquiry-heading">
+      <div class="enquiry-card">
+        <div class="enquiry-copy">
+          <p class="eyebrow">New families · January 2027</p>
+          <h2 id="enquiry-heading">Limited places for January</h2>
+          <p id="enquiry-capacity">For now, we are taking 20 children. We are holding places for our returning children until 5 January.</p>
+          <p class="enquiry-note" id="enquiry-deadline"><strong>Time left for returning parents to confirm</strong></p>
+          <div class="enquiry-clock" id="enquiry-countdown" aria-label="Time remaining until 5 January 2027, end of day">
+            <div><strong id="enq-days">--</strong><small>Days</small></div><div><strong id="enq-hours">--</strong><small>Hours</small></div><div><strong id="enq-minutes">--</strong><small>Minutes</small></div><div><strong id="enq-seconds">--</strong><small>Seconds</small></div>
+          </div>
+          <p><strong>R700 per month · R250 registration</strong></p>
+          <p>Ready to register? Join our priority waiting list. Once we offer your child a place and you pay the R250 registration fee, your place is secured.</p>
+          <p class="enquiry-note">Joining the waiting list is free. Please wait for us to confirm your place before paying.</p>
+          <button type="button" class="button primary" id="enquiry-open" aria-expanded="false" aria-controls="enquiry-intake">Join the priority waiting list</button>
+          <p class="enquiry-note">Already offered a place and paid? <a href="/enrol">Complete your enrolment</a>.</p>
+        </div>
+        <div class="enquiry-photo"><img src="assets/Creative-play.jpg" alt="Children enjoying creative play at Munchkins Daycare" fetchpriority="high" /></div>
+        <div id="enquiry-intake" class="enquiry-form-panel" hidden>
+          <p>One child per enquiry. No Google account required.</p>
+          <iframe title="Munchkins new parent enquiry form" data-src="https://docs.google.com/forms/d/e/1FAIpQLSem0T04GyF-L0AZl4sywDJzrW2NITALlAwHFuNZ7LQu1AnZtA/viewform?embedded=true" loading="lazy"></iframe>
+          <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSem0T04GyF-L0AZl4sywDJzrW2NITALlAwHFuNZ7LQu1AnZtA/viewform" target="_blank" rel="noopener noreferrer">Open the form in a new tab</a></p>
+        </div>
+      </div>
+    </section>
+    <script>
+    (()=>{const deadline=new Date('2027-01-05T23:59:59+02:00').getTime(); const by=id=>document.getElementById(id);function tick(){const ms=deadline-Date.now();if(ms<=0){by('enquiry-countdown').hidden=true;by('enquiry-countdown').style.display='none';by('enquiry-deadline').textContent='We are now reviewing availability. Join the priority waiting list.';by('enquiry-capacity').textContent='For now, we are taking 20 children. We will contact new families when places are available.';return;}const t=Math.floor(ms/1000);for(const [id,n] of [['enq-days',Math.floor(t/86400)],['enq-hours',Math.floor(t/3600)%24],['enq-minutes',Math.floor(t/60)%60],['enq-seconds',t%60]])by(id).textContent=String(n).padStart(2,'0');}tick();setInterval(tick,1000);const button=by('enquiry-open'),panel=by('enquiry-intake');button.addEventListener('click',()=>{const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Close enquiry form':'Join the priority waiting list';if(opening){const frame=panel.querySelector('iframe');if(!frame.getAttribute('src'))frame.src=frame.dataset.src;panel.scrollIntoView({behavior:'smooth',block:'start'});}});})();
+    </script>
+
+    <section id="home" class="hero">
         <div class="hero-media">
           <img
             src="assets/hero.jpg"
@@ -136,27 +167,7 @@
         </div>
       </section>
 
-      <section id="enquiries" class="section" aria-labelledby="enquiry-heading" style="scroll-margin-top:110px">
-      <div class="section-heading" style="text-align:center">
-        <p class="eyebrow">New families · 2027</p>
-        <h2 id="enquiry-heading">Limited places for January</h2>
-        <p>For now, we are taking 20 children. We are holding places for returning children and will review availability on 5 January 2027.</p>
-      </div>
-      <div class="info-card" style="max-width:750px;margin:0 auto;padding:26px;border-radius:24px;background:#f2fbf7">
-        <h3 style="margin-top:0">Join our priority waiting list</h3>
-        <p><strong>R700 per month · R250 once-off registration</strong></p>
-        <p>Tell us when you want your child to start. We will give first priority to parents who are ready to register when a place becomes available.</p>
-        <p><strong>Joining the waiting list is free. Please do not pay until we confirm a place.</strong></p>
-        <details style="margin-top:18px"><summary class="button primary" style="cursor:pointer;display:inline-block">Complete the short enquiry form</summary>
-          <p>One child per enquiry. No Google account required.</p>
-          <iframe title="Munchkins new parent enquiry form" src="https://docs.google.com/forms/d/e/1FAIpQLSem0T04GyF-L0AZl4sywDJzrW2NITALlAwHFuNZ7LQu1AnZtA/viewform?embedded=true" loading="lazy" style="width:100%;height:1250px;border:0;border-radius:14px;background:white"></iframe>
-          <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSem0T04GyF-L0AZl4sywDJzrW2NITALlAwHFuNZ7LQu1AnZtA/viewform" target="_blank" rel="noopener noreferrer">Open the form in a new tab</a></p>
-        </details>
-        <p style="margin-top:15px">Already offered a place and paid registration? <a href="/enrol">Complete your enrolment</a>.</p>
-      </div>
-    </section>
-
-    <section id="about" class="section about-section">
+      <section id="about" class="section about-section">
         <div class="about-layout">
           <div class="about-visual">
             <img src="assets/Principle.png" alt="Munchkins Daycare principal" />
