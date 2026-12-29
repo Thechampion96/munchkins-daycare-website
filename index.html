@@ -217,14 +217,17 @@
     (()=>{
       const by=id=>document.getElementById(id),section=by('enquiries');
       const nav=document.querySelector('.site-nav a[href="/#enquiries"]'),hero=document.querySelector('.hero-actions a[href="#enquiries"]');
-      let review='2027-01-05',deadline=new Date(review+'T23:59:59+02:00').getTime(),state=null;
+      // Verified snapshot of the totals-only sheet; used only if the live feed is temporarily unavailable today.
+      const snapshot={ok:true,target:20,available:0,held:21,show:true,review:'2027-01-05',groups:{baby:{held:15,open:0},big:{held:6,open:0}},waiting:4};
+      const snapshotExpiry=new Date('2026-12-29T23:59:59+02:00').getTime();
+      let review='2027-01-05',deadline=new Date(review+'T23:59:59+02:00').getTime(),state=Date.now()<=snapshotExpiry?snapshot:null;
       const opening=new Date('2027-01-11T06:30:00+02:00').getTime();
       const phaseEnd=new Date('2027-01-31T23:59:59+02:00').getTime();
       function active(){return Date.now()<=phaseEnd&&(state?state.show:true)}
       function view(){const on=active(),direct=location.hash==='#enquiries';section.hidden=!on&&!direct;section.style.display=section.hidden?'none':'';document.body.classList.toggle('jan-campaign',on);if(nav)nav.href=on?'/#enquiries':'/enrol';if(hero){hero.href=on?'#enquiries':'/enrol';hero.textContent=on?'Check space & enrol':'Enrol your child';}by('enquiry-heading').textContent=on?(state?'Only '+state.target+' places for January':'Limited places for January'):'New parent enquiries';
         const day=new Date(review+'T12:00:00+02:00').toLocaleDateString('en-ZA',{day:'numeric',month:'long',timeZone:'Africa/Johannesburg'});
         by('enquiry-capacity').textContent=on?(Date.now()<=deadline?'Returning parents must confirm by '+day+'.':'Returning places are being reviewed.'):'Tell us when you would like your child to start. We will contact you to confirm availability.';
-        by('enquiry-loading').hidden=!on||!!(state&&state.groups);by('enquiry-ages').hidden=!on||!state||!state.groups;by('enquiry-wait').hidden=!on;
+        by('enquiry-loading').textContent=state===snapshot?'Last checked 29 December':'Checking open places…';by('enquiry-loading').hidden=!on||!!(state&&state.groups&&state!==snapshot);by('enquiry-ages').hidden=!on||!state||!state.groups;by('enquiry-wait').hidden=!on;
         if(on&&state&&state.groups){for(const k of ['baby','big']){by(k+'-held').textContent=state.groups[k].held;by(k+'-open').textContent=state.groups[k].open===0?'No open places':state.groups[k].open+' open '+(state.groups[k].open===1?'place':'places');}}
         by('enquiry-wait-value').textContent=on&&state&&Number.isInteger(state.waiting)&&state.waiting>=0?state.waiting+' on waiting list':'Open for applications';
         by('enquiry-payment').textContent=Date.now()<=new Date('2027-01-03T23:59:59+02:00').getTime()?'Join the waiting list for free. If we offer you a place, pay R250 by 3 January to keep it.':'Waiting list is free. Pay R250 only once we offer your child a place.';
@@ -233,7 +236,7 @@
         tick();
       }
       function tick(){const ms=opening-Date.now(),show=active()&&ms>0,clock=by('enquiry-countdown');clock.hidden=!show;clock.style.display=show?'grid':'none';if(!show)return;const t=Math.floor(ms/1000);for(const [id,n] of [['enq-days',Math.floor(t/86400)],['enq-hours',Math.floor(t/3600)%24],['enq-minutes',Math.floor(t/60)%60],['enq-seconds',t%60]])by(id).textContent=String(n).padStart(2,'0');}
-      async function sync(){try{const r=await fetch('/api/availability',{cache:'no-store'});if(!r.ok)throw Error();const x=await r.json();if(!x.ok||!Number.isInteger(x.target)||!Number.isInteger(x.available)||!Number.isInteger(x.held)||x.target<1||x.target>35||x.available<0||(!Number.isInteger(x.held)||x.held<0||x.available>Math.max(0,x.target-x.held))||typeof x.show!=='boolean'||!/^\d{4}-\d{2}-\d{2}$/.test(x.review))throw Error();state=x;review=x.review;deadline=new Date(review+'T23:59:59+02:00').getTime();}catch{state=null;}view();}
+      async function sync(){try{const r=await fetch('/api/availability?t='+Math.floor(Date.now()/60000),{cache:'no-store'});if(!r.ok)throw Error();const x=await r.json();if(!x.ok||!Number.isInteger(x.target)||!Number.isInteger(x.available)||!Number.isInteger(x.held)||x.target<1||x.target>35||x.available<0||(!Number.isInteger(x.held)||x.held<0||x.available>Math.max(0,x.target-x.held))||typeof x.show!=='boolean'||!/^\d{4}-\d{2}-\d{2}$/.test(x.review))throw Error();state=x;review=x.review;deadline=new Date(review+'T23:59:59+02:00').getTime();}catch{if(state===null||state===snapshot)state=Date.now()<=snapshotExpiry?snapshot:null;else state=null;}view();}
       window.addEventListener('hashchange',view);view();sync();setInterval(tick,1000);setInterval(sync,60000);
       if('IntersectionObserver' in window){new IntersectionObserver(entries=>document.body.classList.toggle('campaign-in-view',entries[0].isIntersecting),{threshold:0}).observe(section);}
     })();
