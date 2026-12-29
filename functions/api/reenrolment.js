@@ -11,6 +11,31 @@ function configuredInvite(env) {
   return undefined;
 }
 export function onRequestGet({env}) {return Response.json({groupInvitationConfigured:!!configuredInvite(env)},{headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});}
+const PLAN_ACTION="https://docs.google.com/forms/d/e/1FAIpQLSc2Iyjqx-r4Os54jFAYd42Z_DSqPywHtTfMIR7naa94XkLIhA/formResponse";
+const PLAN_MAP={childName:666983662,parentName:100177569,whatsapp:200540278,reason:2075291908,feedback:359385866,returnPlan:411883270};
+const PLANS=new Set(["Not returning in 2027","Planning to return in February or later","Not sure yet"]);
+const REASONS=new Set(["School fees / money","Not happy with the service","Child is starting school","Other reason"]);
+export function buildPlanPayload(form){
+ const body=new URLSearchParams();
+ if(form.get("website"))return null;
+ for(const [key,id] of Object.entries(PLAN_MAP)){
+  if(form.getAll(key).length>1)return null;
+  const v=(form.get(key)||"").trim();
+  if((!v&&key!=="feedback")||v.length>(key==="feedback"?1000:key==="whatsapp"?25:140))return null;
+  if(key==="returnPlan"&&!PLANS.has(v)||key==="reason"&&!REASONS.has(v)||key==="whatsapp"&&!/^\+?[\d ()-]{8,25}$/.test(v))return null;
+  if(v)body.set("entry."+id,v);
+ }
+ return body;
+}
+async function submitReturnPlan(form){
+ const body=buildPlanPayload(form);if(!body)return reply(false,400);
+ try{
+  const response=await fetch(PLAN_ACTION,{method:"POST",body,redirect:"follow",headers:{"Content-Type":"application/x-www-form-urlencoded"},signal:AbortSignal.timeout(12000)});
+  const html=await response.text();
+  if(!response.ok||!/Your response has been recorded/i.test(html))return reply(false,502);
+  return reply(true,200);
+ }catch{return reply(false,502);}
+}
 export async function onRequestPost({request,env}) {
   // No logging, local database or analytics for this data.
   const origin=request.headers.get("Origin");
@@ -19,6 +44,7 @@ export async function onRequestPost({request,env}) {
   let form;
   try{const text=await request.text();if(new TextEncoder().encode(text).length>20000)return reply(false,413);form=new URLSearchParams(text);}catch{return reply(false,400);}
   if(form.get("website"))return reply(false,400);
+  if(form.has("returnPlan"))return submitReturnPlan(form);
   const data={};
   for(const key of Object.keys(MAP)){
     if(form.getAll(key).length>1)return reply(false,400);
