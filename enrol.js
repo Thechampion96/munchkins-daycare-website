@@ -6,6 +6,22 @@ const siblingActions=document.getElementById('sibling-actions'), addSibling=docu
 const SHARED=['address','phase','parent','parentRelationship','parentWhatsApp','parentPhone','parentEmail','guardianId','sassa','payer','payerRelationship','payerWhatsApp','emergency','emergencyRelationship','emergencyPhone','startDate','days','dropoff','pickup'];
 let index=0,reviewing=false,busy=false,done=false,sibling=false,lastShared=null;
 const moneyField=form.elements.registrationPaid;
+const priority=new URLSearchParams(location.search).get('priority')==='1';
+const confirmation=priority?'Priority':'Yes';
+const whatsappReview=document.getElementById('review-whatsapp');
+if(priority){
+ document.title='Munchkins Daycare | Priority waiting list';
+ document.querySelector('.reenrol-intro h1').textContent='Join the priority waiting list';
+ document.querySelector('.reenrol-intro .privacy-note').textContent='Please wait until we offer your child a place before paying. Completing this form does not guarantee a place.';
+ document.getElementById('payment-main').textContent='You do not need to pay now.';
+ document.getElementById('payment-explain').textContent='If we offer your child a place this week, pay the R250 registration fee by the end of this week to secure it.';
+ document.getElementById('payment-check-label').textContent='I will pay the R250 registration fee by the end of this week if Munchkins offers my child a place.';
+ document.getElementById('payment-small').textContent='Please tick to confirm. No Google account is required.';
+ document.getElementById('payment-whatsapp').hidden=true;
+ document.getElementById('sibling-payment').textContent='Save time by using the same family details. Please complete one form for each child.';
+ open.textContent='Complete priority registration';
+ form.querySelector('.form-title').textContent='Priority waiting list form';
+}
 function sharedFrom(data){return Object.fromEntries(SHARED.map(k=>[k,data.getAll(k)]));}
 function restoreShared(data){for(const [key,vals] of Object.entries(data||{}))for(const input of form.querySelectorAll('[name="'+key+'"]')){if(input.type==='checkbox')input.checked=vals.includes(input.value);else input.value=vals[0]||'';}}
 function activeSteps(){return sibling&&sameFamily.checked?[0,4,5,6]:[0,1,2,3,4,5,6];}
@@ -14,20 +30,20 @@ function syncPaid(){open.disabled=!paid.checked||done;if(!paid.checked){form.hid
 paid.addEventListener('change',syncPaid);syncPaid();
 sameFamily.addEventListener('change',()=>{if(sibling&&!reviewing&&!busy){if(!activeSteps().includes(index))showStep(0);else updateProgress();}});
 function showStep(i){index=i;reviewing=false;panel.hidden=true;steps.forEach((s,n)=>s.hidden=n!==i);next.hidden=false;next.disabled=false;next.textContent=i===steps.length-1?'Review my answers':'Next';note.hidden=false;siblingDetails.hidden=!sibling;updateProgress();status.textContent='';delete status.dataset.state;form.scrollIntoView({block:'start',behavior:'smooth'});form.querySelector('.form-title').focus({preventScroll:true});}
-open.addEventListener('click',()=>{if(!paid.checked||done)return;moneyField.value='Yes';form.hidden=false;open.setAttribute('aria-expanded','true');showStep(index);});
+open.addEventListener('click',()=>{if(!paid.checked||done)return;moneyField.value=confirmation;form.hidden=false;open.setAttribute('aria-expanded','true');showStep(index);});
 function checkStep(i){for(const c of steps[i].querySelectorAll('input,select,textarea')){if(!c.checkValidity()){c.reportValidity();return false;}} return true;}
-function review(){const data=new FormData(form);answers.replaceChildren();for(const [title,entries] of GROUPS){const section=document.createElement('section'), heading=document.createElement('h4'), list=document.createElement('dl');heading.textContent=title;section.append(heading);
+function review(){const data=new FormData(form);answers.replaceChildren();const payment=document.createElement('p');payment.textContent=priority?'Registration: I will pay R250 by the end of this week if offered a place.':'Registration: I have paid R250.';answers.append(payment);for(const [title,entries] of GROUPS){const section=document.createElement('section'), heading=document.createElement('h4'), list=document.createElement('dl');heading.textContent=title;section.append(heading);
 for(const [key,label] of entries){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;let v=data.getAll(key).filter(Boolean).join(', ');if(/^\d{4}-\d{2}-\d{2}$/.test(v)){v=new Intl.DateTimeFormat('en-ZA',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(v+'T00:00:00Z'));}dd.textContent=v||'Not provided';list.append(dt,dd);}section.append(list);answers.append(section);}
 reviewing=true;steps.forEach(s=>s.hidden=true);panel.hidden=false;prev.hidden=true;note.hidden=true;siblingDetails.hidden=true;counter.textContent='Review your answers';next.textContent='Confirm and submit';panel.scrollIntoView({block:'start',behavior:'smooth'});document.getElementById('review-title').focus({preventScroll:true});}
 prev.addEventListener('click',()=>{if(!busy&&!done){const a=activeSteps(),p=a.indexOf(index);if(p>0)showStep(a[p-1]);}});
 edit.addEventListener('click',()=>{if(!busy&&!done){if(sibling)sameFamily.checked=false;showStep(0);}});
-addSibling.addEventListener('click',()=>{if(!done||busy||!lastShared)return;form.reset();restoreShared(lastShared);syncRelationshipControls(form);lastShared=null;sibling=true;sameFamily.checked=true;done=false;reviewing=false;index=0;siblingActions.hidden=true;panel.hidden=true;answers.replaceChildren();status.textContent='';delete status.dataset.state;edit.disabled=false;next.disabled=false;next.hidden=false;prev.hidden=true;paid.checked=false;paid.disabled=false;syncPaid();paid.focus();paid.scrollIntoView({block:'center',behavior:'smooth'});});
+addSibling.addEventListener('click',()=>{if(!done||busy||!lastShared)return;form.reset();whatsappReview.hidden=true;restoreShared(lastShared);syncRelationshipControls(form);lastShared=null;sibling=true;sameFamily.checked=true;done=false;reviewing=false;index=0;siblingActions.hidden=true;panel.hidden=true;answers.replaceChildren();status.textContent='';delete status.dataset.state;edit.disabled=false;next.disabled=false;next.hidden=false;prev.hidden=true;paid.checked=false;paid.disabled=false;syncPaid();paid.focus();paid.scrollIntoView({block:'center',behavior:'smooth'});});
 finishFamily.addEventListener('click',()=>{if(done){lastShared=null;siblingActions.hidden=true;}});
 form.noValidate=true;
-form.addEventListener('submit',async e=>{e.preventDefault();if(!paid.checked||moneyField.value!=='Yes'||busy||done)return;
+form.addEventListener('submit',async e=>{e.preventDefault();if(!paid.checked||moneyField.value!==confirmation||busy||done)return;
 if(!reviewing){if(!checkStep(index))return;const a=activeSteps(),pos=a.indexOf(index);if(pos<a.length-1){showStep(a[pos+1]);return;}for(let i=0;i<steps.length;i++){if([...steps[i].querySelectorAll('input,select,textarea')].some(c=>!c.checkValidity())){sameFamily.checked=false;showStep(i);checkStep(i);return;}}review();return;}
 busy=true;next.disabled=true;edit.disabled=true;paid.disabled=true;status.dataset.state='pending';status.textContent='Sending your form…';
 const data=new FormData(form);
-try{const r=await fetch(form.action,{method:'POST',body:new URLSearchParams(data),headers:{Accept:'application/json'}});const d=await r.json();if(!r.ok||!d.ok)throw Error('Not confirmed');lastShared=sharedFrom(data);done=true;status.dataset.state='success';status.textContent="Thank you! We have received your enrolment form. The Munchkins Team will contact you to confirm your child's enrolment.";form.reset();answers.replaceChildren();panel.hidden=true;next.hidden=true;open.disabled=true;paid.disabled=true;counter.textContent='Form received';siblingDetails.hidden=true;siblingActions.hidden=false;status.scrollIntoView({block:'center',behavior:'smooth'});}
+try{const r=await fetch(form.action,{method:'POST',body:new URLSearchParams(data),headers:{Accept:'application/json'}});const d=await r.json();if(!r.ok||!d.ok)throw Error('Not confirmed');lastShared=sharedFrom(data);done=true;status.dataset.state='success';status.textContent=priority?"Thank you! We have received your priority waiting list application. We will contact you if we can offer your child a place. Please do not pay until we confirm.":"Thank you! We have received your enrolment form. The Munchkins Team will contact you to confirm your child's enrolment.";whatsappReview.hidden=false;form.reset();answers.replaceChildren();panel.hidden=true;next.hidden=true;open.disabled=true;paid.disabled=true;counter.textContent='Form received';siblingDetails.hidden=true;siblingActions.hidden=false;status.scrollIntoView({block:'center',behavior:'smooth'});}
 catch{status.dataset.state='error';status.textContent='We could not confirm that your form was received. Please contact us on WhatsApp before sending it again.';next.disabled=false;edit.disabled=false;paid.disabled=false;}finally{busy=false;}
 });
