@@ -113,6 +113,7 @@
           <p class="eyebrow">New families · January 2027</p>
           <h2 id="enquiry-heading">Limited places for January</h2>
           <p id="enquiry-capacity">For now, we are taking 20 children. We are holding places for our returning children until 5 January.</p>
+          <p id="enquiry-live-count" aria-live="polite" hidden style="padding:9px 12px;background:#d5ebdd;border-radius:10px;font-weight:700;color:#245741"></p>
           <p class="enquiry-note" id="enquiry-deadline"><strong>Time left for returning parents to confirm</strong></p>
           <div class="enquiry-clock" id="enquiry-countdown" aria-label="Time remaining until 5 January 2027, end of day">
             <div><strong id="enq-days">--</strong><small>Days</small></div><div><strong id="enq-hours">--</strong><small>Hours</small></div><div><strong id="enq-minutes">--</strong><small>Minutes</small></div><div><strong id="enq-seconds">--</strong><small>Seconds</small></div>
@@ -132,7 +133,24 @@
       </div>
     </section>
     <script>
-    (()=>{const deadline=new Date('2027-01-05T23:59:59+02:00').getTime(); const by=id=>document.getElementById(id);function tick(){const ms=deadline-Date.now();if(ms<=0){by('enquiry-countdown').hidden=true;by('enquiry-countdown').style.display='none';by('enquiry-deadline').textContent='We are now reviewing availability. Join the priority waiting list.';by('enquiry-capacity').textContent='For now, we are taking 20 children. We will contact new families when places are available.';return;}const t=Math.floor(ms/1000);for(const [id,n] of [['enq-days',Math.floor(t/86400)],['enq-hours',Math.floor(t/3600)%24],['enq-minutes',Math.floor(t/60)%60],['enq-seconds',t%60]])by(id).textContent=String(n).padStart(2,'0');}tick();setInterval(tick,1000);const button=by('enquiry-open'),panel=by('enquiry-intake');button.addEventListener('click',()=>{const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Close enquiry form':'Join the priority waiting list';if(opening){const frame=panel.querySelector('iframe');if(!frame.getAttribute('src'))frame.src=frame.dataset.src;panel.scrollIntoView({behavior:'smooth',block:'start'});}});})();
+    (()=>{
+      const by=id=>document.getElementById(id),section=by('enquiries'),button=by('enquiry-open'),panel=by('enquiry-intake');
+      const nav=document.querySelector('.site-nav a[href="/#enquiries"]'),hero=document.querySelector('.hero-actions a[href="#enquiries"]');
+      let target=20,review='2027-01-05',deadline=new Date(review+'T23:59:59+02:00').getTime(),state=null;
+      const phaseEnd=new Date('2027-01-31T23:59:59+02:00').getTime();
+      function active(){return Date.now()<=phaseEnd&&(state?state.show:true)}
+      function view(){const on=active(),direct=location.hash==='#enquiries'||!panel.hidden;section.hidden=!on&&!direct;section.style.display=section.hidden?'none':'';if(nav)nav.href=on?'/#enquiries':'/enrol';if(hero){hero.href=on?'#enquiries':'/enrol';hero.textContent=on?'Check space & enrol':'Enrol your child';}by('enquiry-heading').textContent=on?'Limited places for January':'New parent enquiries';
+        const day=new Date(review+'T12:00:00+02:00').toLocaleDateString('en-ZA',{day:'numeric',month:'long',timeZone:'Africa/Johannesburg'});
+        by('enquiry-capacity').textContent=on?(Date.now()<=deadline?'For now, we are taking '+target+' children. We are holding places for our returning children until '+day+'.':'For now, we are taking '+target+' children. We are reviewing places and will contact new families when space is available.'):'Tell us when you would like your child to start. We will contact you to confirm availability.';
+        const live=by('enquiry-live-count');live.hidden=!on||!state;if(on&&state)live.textContent=state.held+' of '+state.target+' places held or confirmed · '+state.available+' currently available';
+        by('enquiry-deadline').hidden=!on; by('enquiry-deadline').textContent=Date.now()>deadline?'We are now reviewing availability. Join the priority waiting list.':'Time left for returning parents to confirm';
+        tick();
+      }
+      function tick(){const ms=deadline-Date.now(),show=active()&&ms>0,clock=by('enquiry-countdown');clock.hidden=!show;clock.style.display=show?'grid':'none';if(!show)return;const t=Math.floor(ms/1000);for(const [id,n] of [['enq-days',Math.floor(t/86400)],['enq-hours',Math.floor(t/3600)%24],['enq-minutes',Math.floor(t/60)%60],['enq-seconds',t%60]])by(id).textContent=String(n).padStart(2,'0');}
+      async function sync(){try{const r=await fetch('/api/availability',{cache:'no-store'});if(!r.ok)throw Error();const x=await r.json();if(!x.ok||!Number.isInteger(x.target)||!Number.isInteger(x.available)||!Number.isInteger(x.held)||x.target<1||x.target>35||x.available<0||x.held!==x.target-x.available||typeof x.show!=='boolean'||!/^\d{4}-\d{2}-\d{2}$/.test(x.review))throw Error();state=x;target=x.target;review=x.review;deadline=new Date(review+'T23:59:59+02:00').getTime();}catch{state=null;}view();}
+      button.addEventListener('click',()=>{const opening=panel.hidden;panel.hidden=!opening;button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'Close enquiry form':'Join the priority waiting list';if(opening){const frame=panel.querySelector('iframe');if(!frame.getAttribute('src'))frame.src=frame.dataset.src;panel.scrollIntoView({behavior:'smooth',block:'start'});}});
+      window.addEventListener('hashchange',view);view();sync();setInterval(tick,1000);setInterval(sync,60000);
+    })();
     </script>
 
     <section id="home" class="hero">
