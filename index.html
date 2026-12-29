@@ -226,7 +226,7 @@
         by('enquiry-capacity').textContent=on?(Date.now()<=deadline?'Returning parents must confirm by '+day+'.':'Returning places are being reviewed.'):'Tell us when you would like your child to start. We will contact you to confirm availability.';
         by('enquiry-loading').hidden=!on||!!(state&&state.groups);by('enquiry-ages').hidden=!on||!state||!state.groups;by('enquiry-wait').hidden=!on;
         if(on&&state&&state.groups){for(const k of ['baby','big']){by(k+'-held').textContent=state.groups[k].held;by(k+'-open').textContent=state.groups[k].open===0?'No open places':state.groups[k].open+' open '+(state.groups[k].open===1?'place':'places');}}
-        by('enquiry-wait-value').textContent=on&&state&&Number.isInteger(state.waiting)&&state.waiting>=0?state.waiting+' '+(state.waiting===1?'child waiting':'children waiting'):'Open for applications';
+        by('enquiry-wait-value').textContent=on&&state&&Number.isInteger(state.waiting)&&state.waiting>=0?state.waiting+' on waiting list':'Open for applications';
         by('enquiry-payment').textContent=Date.now()<=new Date('2027-01-03T23:59:59+02:00').getTime()?'Join the waiting list for free. If we offer you a place, pay R250 by 3 January to keep it.':'Waiting list is free. Pay R250 only once we offer your child a place.';
         by('enquiry-deadline').hidden=!on;by('enquiry-deadline').textContent=Date.now()<opening?'School opens 11 January · 06:30':'School is open';
         by('enquiry-paid').hidden=!on;by('enquiry-paid-note').hidden=!on;by('enquiry-paid').style.display=on?'':'none';by('enquiry-open').href=on?'/enrol?priority=1':'/enrol';by('enquiry-open').textContent=on?'Join the priority waiting list':'Complete enrolment';
