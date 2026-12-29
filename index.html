@@ -130,6 +130,31 @@
         .enquiry-age strong+small{display:block;font-size:13px;margin-bottom:8px}
         .enquiry-age .open{font-size:21px;padding:8px 10px}
       }
+      /* Desktop January layout: priority action left, countdown and fees centre, paid action right. */
+      @media(min-width:901px){
+        body.jan-campaign .enquiry-info{
+          grid-template-columns:minmax(0,1fr) minmax(0,1.18fr) minmax(0,1fr);
+          grid-template-rows:18px 62px auto;
+          column-gap:18px;row-gap:8px;margin-top:22px;align-items:start;
+        }
+        body.jan-campaign .enquiry-info>div:first-child{grid-column:2;grid-row:1/4;min-width:0}
+        body.jan-campaign .enquiry-info>div:nth-child(2){display:contents}
+        body.jan-campaign #enquiry-open{grid-column:1;grid-row:2}
+        body.jan-campaign #enquiry-paid{grid-column:3;grid-row:2}
+        body.jan-campaign #enquiry-payment{grid-column:1;grid-row:3}
+        body.jan-campaign #enquiry-paid-note{grid-column:3;grid-row:3}
+        body.jan-campaign #enquiry-open,body.jan-campaign #enquiry-paid{
+          min-height:62px;margin:0;padding:10px 12px;display:flex;align-items:center;justify-content:center;
+          line-height:1.25;font-size:16px;text-align:center;
+        }
+        body.jan-campaign #enquiry-payment,body.jan-campaign #enquiry-paid-note{
+          font-size:13px;line-height:1.4;color:#526b77;margin:0 3px!important;
+        }
+        body.jan-campaign .enquiry-clock{gap:6px;margin:8px auto}
+        body.jan-campaign .enquiry-clock strong{font-size:24px}
+        body.jan-campaign .enquiry-fees{gap:6px;font-size:14px}
+        body.jan-campaign .enquiry-fees span{padding:5px 8px}
+      }
       @media(max-width:760px){
         body.jan-campaign .site-header{min-height:60px;padding:6px 12px;gap:7px;background:rgba(255,250,253,.97)}
         body.jan-campaign .brand-header-image{max-height:37px}
