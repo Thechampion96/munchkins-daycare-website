@@ -13,6 +13,7 @@
  const labels={childName:"Child's full name",parentName:"Parent / guardian",whatsapp:"WhatsApp number",returnPlan:"Return plans",reason:"Reason",feedback:"More information"};
  function update() {
   document.getElementById('later-return-note').hidden=plans.value==='Not returning in 2027';
+  document.getElementById('reason-label').textContent=plans.value==='Not sure yet'?'Why are you not sure yet? *':'Why is your child not returning in January? *';
   document.getElementById('feedback-label').textContent=reason.value==='School fees / money'?"What makes it hard to pay the school fees? (Optional)":reason.value==='Not happy with the service'?"What were you unhappy with? What can we do better? (Optional)":plans.value==='Planning to return in February or later'?"When do you think your child will return? (Optional)":"Please tell us more (optional)";
  }
  function editForm() { reviewing=false; fields.hidden=false;review.hidden=true;submit.textContent='Review my answers';status.textContent='';delete status.dataset.state;update(); }
@@ -24,7 +25,7 @@
   plans.value=plan; editForm();form.querySelector('h2').focus();form.scrollIntoView({block:'start',behavior:'smooth'});
  }
  document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>showPlan(b.dataset.plan)));
- document.getElementById('january-choice').addEventListener('click',e=>{if(busy){e.preventDefault();return;}if(!form.hidden) returning.hidden=wasReturningHidden;form.hidden=true;policy.hidden=false;});
+ document.getElementById('january-choice').addEventListener('click',e=>{if(busy){e.preventDefault();return;}if(!form.hidden) returning.hidden=wasReturningHidden;form.hidden=true;policy.hidden=false;policy.scrollIntoView({block:'start',behavior:'smooth'});});
  plans.addEventListener('change',update);reason.addEventListener('change',update);edit.addEventListener('click',editForm);
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(busy||done)return;
