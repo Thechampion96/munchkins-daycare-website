@@ -84,3 +84,16 @@
 
 .relationship-control,.return-date-control {display:grid;gap:12px}
 .relationship-control [hidden],.return-date-control [hidden]{display:none!important}
+
+.return-plan-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px auto 0;max-width:550px}
+.return-plan-actions .button{width:100%;justify-content:center;text-align:center;white-space:normal}
+.return-plan-actions .button:first-child{grid-column:1/-1}
+.return-plan-actions .button:last-child{grid-column:1/-1}
+.return-plan-form #later-return-note{background:#f1faf9;border-radius:12px;padding:12px;margin:0;font-size:.92rem}
+#plan-review-answers{background:#f9fcfd;border:1px solid var(--line);border-radius:16px;padding:16px}
+#plan-review-answers dl{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,1.2fr);gap:8px;margin:0}
+#plan-review-answers dt{color:var(--muted);font-weight:700}
+#plan-review-answers dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap;font-weight:800}
+#plan-status[data-state=success]{color:#16714d;background:#effbf3;border-radius:16px;padding:16px;font-weight:800}
+#plan-status[data-state=error]{color:#9b322c;font-weight:800}
+@media(max-width:500px){.return-plan-actions{grid-template-columns:1fr}.return-plan-actions .button{font-size:.95rem}}
