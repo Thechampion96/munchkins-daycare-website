@@ -10,17 +10,20 @@ function removeFieldError(c){
 }
 function clearFieldErrors(container){container.querySelectorAll('input,select,textarea').forEach(c=>{removeFieldError(c);c.setCustomValidity('');});}
 function validateFields(container,focus=true){
- const controls=[...container.querySelectorAll('input,select,textarea')].filter(c=>c.willValidate);
+ const controls=[...container.querySelectorAll('input,select,textarea')].filter(c=>c.willValidate||(!c.disabled&&c.matches('[data-country]')));
  let first=null;
  for(const c of controls){
-  if(c.matches('[data-country]')){let v=countryCanonical(c.value);if(v)c.value=v;c.setCustomValidity(c.value.trim()&&!v?'Please choose a country from the list.':'');}
+  const isCountry=c.matches('[data-country]');
+  const canonical=isCountry?countryCanonical(c.value):null;
+  if(canonical)c.value=canonical;
+  const countryMissing=isCountry&&!canonical&&(c.required||c.value.trim());
   if(c.type==='tel'&&c.value.trim()&&!/^\+?[\d ()-]{8,25}$/.test(c.value.trim()))c.setCustomValidity('Please enter a valid phone number.');
   if(c.required&&c.type==='text'&&!c.value.trim())c.setCustomValidity('Please complete this field.');
-  if(c.checkValidity()){removeFieldError(c);continue;}
+  if(!countryMissing&&c.checkValidity()){removeFieldError(c);continue;}
   if(!first)first=c;
   let msg=fieldErrors.get(c);
   if(!msg){msg=document.createElement('small');msg.className='field-error';msg.id='form-error-'+(++errorSequence);const label=c.closest('label');if(label)label.append(msg);else c.after(msg);fieldErrors.set(c,msg);c.setAttribute('aria-describedby',((c.getAttribute('aria-describedby')||'')+' '+msg.id).trim());}
-  msg.textContent=c.validity.valueMissing?'Please complete this field.':c.validity.typeMismatch?'Please enter a valid answer.':c.validity.patternMismatch?'Please check this answer.':c.validationMessage||'Please check this answer.';
+  msg.textContent=countryMissing?'Please choose a country.':c.validity.valueMissing?'Please complete this field.':c.validity.typeMismatch?'Please enter a valid answer.':c.validity.patternMismatch?'Please check this answer.':c.validationMessage||'Please check this answer.';
   c.setAttribute('aria-invalid','true');
  }
  if(first&&focus){first.scrollIntoView({block:'center',behavior:'smooth'});first.focus({preventScroll:true});}
@@ -31,25 +34,39 @@ document.querySelectorAll('.reenrol-form').forEach(form=>{
  form.addEventListener('change',e=>{const c=e.target;if(c.matches('input,select,textarea')&&c.checkValidity())removeFieldError(c);});
  form.addEventListener('reset',()=>{clearFieldErrors(form);});
 });
+// The selected value is read-only; all typing happens in a separate picker.
+// Do not dismiss the list on input blur (iOS can blur before a result receives its click).
 document.querySelectorAll('input[name=birthCountry],input[name=nationality]').forEach(input=>{
- input.dataset.country='';input.placeholder='Search for a country';input.autocomplete='off';
- const list=document.createElement('div');list.className='country-results';list.id='countries-'+input.name;list.hidden=true;list.setAttribute('role','listbox');
- input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-expanded','false');input.setAttribute('aria-controls',list.id);input.after(list);
- let entries=[],active=-1;
- const close=()=>{list.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1;};
- const choose=n=>{input.value=n;input.setCustomValidity('');removeFieldError(input);close();input.dispatchEvent(new Event('change',{bubbles:true}));};
+ input.dataset.country='';input.placeholder='Tap to choose a country';input.autocomplete='off';input.readOnly=true;input.inputMode='none';
+ const dialog=document.createElement('dialog');dialog.className='country-picker';dialog.id='picker-'+input.name;
+ const heading=document.createElement('h3');heading.id=dialog.id+'-title';heading.textContent=input.name==='nationality'?'Choose nationality':'Choose country of birth';
+ dialog.setAttribute('aria-labelledby',heading.id);
+ const top=document.createElement('div');top.className='country-picker-top';top.append(heading);
+ const cancel=document.createElement('button');cancel.type='button';cancel.className='country-picker-close';cancel.textContent='Cancel';top.append(cancel);
+ const searchLabel=document.createElement('label');searchLabel.textContent='Search country';searchLabel.className='country-search-label';
+ const search=document.createElement('input');search.type='search';search.placeholder='Type a country name';search.autocomplete='off';search.setAttribute('autocapitalize','none');searchLabel.append(search);
+ const list=document.createElement('div');list.className='country-picker-results';list.setAttribute('aria-label','Country results');list.setAttribute('role','group');
+ dialog.append(top,searchLabel,list);document.body.append(dialog);
+ input.setAttribute('aria-haspopup','dialog');input.setAttribute('aria-controls',dialog.id);
+ let entries=[];
+ function close(){if(dialog.open)dialog.close();input.focus({preventScroll:true});}
+ function choose(name){input.value=name;input.setCustomValidity('');removeFieldError(input);close();input.dispatchEvent(new Event('change',{bubbles:true}));}
  function render(){
-  const key=countryKey(input.value);let alias=countryAliases[key];
+  const key=countryKey(search.value),alias=countryAliases[key];
   entries=COUNTRY_NAMES.filter(n=>countryKey(n).includes(key)||n===alias).sort((a,b)=>Number(countryKey(b).startsWith(key))-Number(countryKey(a).startsWith(key))||a.localeCompare(b));
   if(!key)entries=['South Africa',...entries.filter(n=>n!=='South Africa')];
-  list.replaceChildren();active=-1;input.removeAttribute('aria-activedescendant');
-  for(const [i,name] of entries.entries()){const option=document.createElement('div');option.setAttribute('role','option');option.id=list.id+'-'+i;option.textContent=name;option.addEventListener('pointerdown',e=>e.preventDefault());option.addEventListener('click',e=>{e.preventDefault();choose(name);});list.append(option);}
+  list.replaceChildren();list.scrollTop=0;
+  for(const name of entries){const option=document.createElement('button');option.type='button';option.textContent=name;option.className='country-choice';if(name===input.value)option.setAttribute('aria-current','true');option.addEventListener('click',()=>choose(name));list.append(option);}
   if(!entries.length){const msg=document.createElement('p');msg.textContent='No matching country. Try another spelling.';list.append(msg);}
-  list.hidden=false;input.setAttribute('aria-expanded','true');
  }
- input.addEventListener('focus',render);input.addEventListener('input',render);
- input.addEventListener('blur',()=>{const n=countryCanonical(input.value);if(n)input.value=n;close();});
- input.addEventListener('keydown',e=>{if(e.key==='Escape'){close();return;}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(list.hidden)render();if(!entries.length)return;active=Math.max(0,Math.min(entries.length-1,active+(e.key==='ArrowDown'?1:-1)));[...list.children].forEach((o,i)=>o.setAttribute('aria-selected',String(i===active)));const option=list.children[active];input.setAttribute('aria-activedescendant',option.id);option.scrollIntoView({block:'nearest'});}else if(e.key==='Enter'&&!list.hidden){e.preventDefault();if(active>=0)choose(entries[active]);else if(entries.length===1)choose(entries[0]);}});
+ function open(){if(dialog.open)return;search.value='';render();dialog.showModal();search.focus();}
+ input.addEventListener('click',open);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();open();}});
+ search.addEventListener('input',render);
+ search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const exact=countryCanonical(search.value);if(exact)choose(exact);else if(entries.length===1)choose(entries[0]);}else if(e.key==='ArrowDown'){e.preventDefault();list.querySelector('button')?.focus();}});
+ cancel.addEventListener('click',close);
+ dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+ input.form?.addEventListener('reset',()=>{if(dialog.open)close();});
 });
 
 // January payment is asked for each child; a declaration is not proof of payment.
