@@ -88,7 +88,8 @@
    by('return-open-label').textContent=x.available===1?'open place':'open places';
    for(const key of ['baby','big']){
     by('return-'+key+'-open').textContent=openText(groups[key].open);
-    by('return-'+key+'-held').textContent=groups[key].held+' '+(groups[key].held===1?'place reserved':'places reserved');
+    const g=groups[key],split=validInt(g.confirmed)&&validInt(g.reserved)&&g.confirmed+g.reserved===g.held;
+    by('return-'+key+'-held').textContent=split?g.confirmed+' confirmed · '+g.reserved+' reserved':g.held+' reserved or confirmed';
    }
    by('return-waiting').textContent=x.waiting;
    card.hidden=false;counts.hidden=false;chip.hidden=false;status.hidden=true;

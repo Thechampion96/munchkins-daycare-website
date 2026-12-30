@@ -205,6 +205,15 @@
         .enquiry-card .button.primary{font-size:13px}
         .enquiry-age strong+small{font-size:9.5px}
       }
+
+      .enquiry-breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 6px;gap:3px}
+      .enquiry-breakdown[hidden],.enquiry-combined[hidden]{display:none!important}
+      .enquiry-breakdown>span{min-width:0;text-align:center}
+      .enquiry-breakdown>span+span{border-left:1px solid #123f5226}
+      .enquiry-breakdown strong{display:block;margin:0;font-size:22px;line-height:1.1;color:#144c65}
+      .enquiry-breakdown strong+small{display:block;margin:2px 0 0;font-size:12px;line-height:1.1}
+      .enquiry-combined{margin:4px 0 6px}
+      @media(max-width:760px){.enquiry-breakdown{margin:3px 0 4px}.enquiry-breakdown strong{font-size:15px}.enquiry-breakdown strong+small{font-size:10px;margin:1px 0 0}}
     </style>
     <section id="enquiries" class="enquiry-top" aria-labelledby="enquiry-heading">
       <div class="enquiry-card">
@@ -214,8 +223,8 @@
           <p id="enquiry-capacity">We are holding places for returning children until 5 January.</p>
           <p class="enquiry-note" id="enquiry-loading" aria-live="polite">Checking open places…</p>
           <div id="enquiry-ages" class="enquiry-ages" aria-live="polite" hidden>
-            <div class="enquiry-age"><b>2–3 years</b><strong id="baby-held">–</strong><small>Places reserved</small><span class="open" id="baby-open">– open places</span></div>
-            <div class="enquiry-age"><b>4–5 years</b><strong id="big-held">–</strong><small>Places reserved</small><span class="open" id="big-open">– open places</span></div>
+            <div class="enquiry-age"><b>2–3 years</b><div class="enquiry-breakdown" id="baby-breakdown"><span><strong id="baby-confirmed">–</strong><small>Confirmed</small></span><span><strong id="baby-reserved">–</strong><small>Reserved</small></span></div><small class="enquiry-combined" id="baby-combined" hidden></small><span class="open" id="baby-open">– open places</span></div>
+            <div class="enquiry-age"><b>4–5 years</b><div class="enquiry-breakdown" id="big-breakdown"><span><strong id="big-confirmed">–</strong><small>Confirmed</small></span><span><strong id="big-reserved">–</strong><small>Reserved</small></span></div><small class="enquiry-combined" id="big-combined" hidden></small><span class="open" id="big-open">– open places</span></div>
           </div>
           <div class="enquiry-wait" id="enquiry-wait" aria-live="polite"><b>Priority waiting list</b><span id="enquiry-wait-value">Open for applications</span></div>
           <div class="enquiry-info">
@@ -249,7 +258,7 @@
         const day=new Date(review+'T12:00:00+02:00').toLocaleDateString('en-ZA',{day:'numeric',month:'long',timeZone:'Africa/Johannesburg'});
         by('enquiry-capacity').textContent=on?(Date.now()<=deadline?'Returning parents must confirm by '+day+'.':'Returning places are being reviewed.'):'Tell us when you would like your child to start. We will contact you to confirm availability.';
         by('enquiry-loading').textContent=state===snapshot?'Last checked 29 December':'Checking open places…';by('enquiry-loading').hidden=!on||!!(state&&state.groups&&state!==snapshot);by('enquiry-ages').hidden=!on||!state||!state.groups;by('enquiry-wait').hidden=!on;
-        if(on&&state&&state.groups){for(const k of ['baby','big']){by(k+'-held').textContent=state.groups[k].held;by(k+'-open').textContent=state.groups[k].open===0?'No open places':state.groups[k].open+' open '+(state.groups[k].open===1?'place':'places');}}
+        if(on&&state&&state.groups){for(const k of ['baby','big']){const g=state.groups[k],split=Number.isInteger(g.confirmed)&&Number.isInteger(g.reserved)&&g.confirmed>=0&&g.reserved>=0&&g.confirmed+g.reserved===g.held;by(k+'-breakdown').hidden=!split;by(k+'-combined').hidden=split;if(split){by(k+'-confirmed').textContent=g.confirmed;by(k+'-reserved').textContent=g.reserved;}else{by(k+'-combined').textContent=g.held+' reserved or confirmed';}by(k+'-open').textContent=state.groups[k].open===0?'No open places':state.groups[k].open+' open '+(state.groups[k].open===1?'place':'places');}}
         by('enquiry-wait-value').textContent=on&&state&&Number.isInteger(state.waiting)&&state.waiting>=0?state.waiting+' on waiting list':'Open for applications';
         by('enquiry-payment').textContent=Date.now()<=new Date('2027-01-03T23:59:59+02:00').getTime()?'Join the waiting list for free. If we offer you a place, pay R250 by 3 January to keep it.':'Waiting list is free. Pay R250 only once we offer your child a place.';
         by('enquiry-deadline').hidden=!on;by('enquiry-deadline').textContent=Date.now()<opening?'School opens 11 January · 06:30':'School is open';
