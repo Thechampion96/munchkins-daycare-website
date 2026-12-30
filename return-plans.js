@@ -90,6 +90,7 @@
     by('return-'+key+'-open').textContent=openText(groups[key].open);
     const g=groups[key],split=validInt(g.confirmed)&&validInt(g.reserved)&&g.confirmed+g.reserved===g.held;
     by('return-'+key+'-held').textContent=split?g.confirmed+' confirmed · '+g.reserved+' reserved':g.held+' reserved or confirmed';
+    const potential=by('return-'+key+'-potential');potential.hidden=!split||g.reserved===0;potential.textContent=split&&g.reserved>0?g.reserved+' more '+(g.reserved===1?'place':'places')+' may open':'';
    }
    by('return-waiting').textContent=x.waiting;
    card.hidden=false;counts.hidden=false;chip.hidden=false;status.hidden=true;
