@@ -10,7 +10,14 @@ export function parseTotals(csv){
  if(rows['Capacity revision']!==REVISION||![target,available,held].every(Number.isSafeInteger)||target<1||target>35||available<0||held<0||available>Math.max(0,target-held)||!['Yes','No'].includes(show)||!/^\d{4}-\d{2}-\d{2}$/.test(review||'')||!Number.isFinite(Date.parse(review)))return null;
  const groups={baby:{held:integer('Baby Kins held'),open:integer('Baby Kins open')},big:{held:integer('Big Kins held'),open:integer('Big Kins open')}},waiting=integer('Waiting list');
  const g=[groups.baby.held,groups.baby.open,groups.big.held,groups.big.open];
- if(g.every(Number.isSafeInteger)&&g.every(v=>v>=0)&&groups.baby.held+groups.big.held===held&&groups.baby.open+groups.big.open===available&&Number.isSafeInteger(waiting)&&waiting>=0)return {target,available,held,show:show==='Yes',review,groups,waiting};
+ if(g.every(Number.isSafeInteger)&&g.every(v=>v>=0)&&groups.baby.held+groups.big.held===held&&groups.baby.open+groups.big.open===available&&Number.isSafeInteger(waiting)&&waiting>=0){
+  const confirmed={baby:integer('Baby Kins confirmed'),big:integer('Big Kins confirmed')};
+  // The public sheet imports counts only. Never infer enrolment from an unconfirmed reservation.
+  if(['baby','big'].every(k=>Number.isSafeInteger(confirmed[k])&&confirmed[k]>=0&&confirmed[k]<=groups[k].held)){
+   for(const k of ['baby','big']){groups[k].confirmed=confirmed[k];groups[k].reserved=groups[k].held-confirmed[k];}
+  }
+  return {target,available,held,show:show==='Yes',review,groups,waiting};
+ }
  return {target,available,held,show:show==='Yes',review};
 }
 export async function onRequestGet(){try{const r=await fetch(SOURCE+'&v='+REVISION+'-'+Math.floor(Date.now()/60000),{redirect:'follow',cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)return reply({ok:false},502);const csv=await r.text();if(csv.length>10000)return reply({ok:false},502);const data=parseTotals(csv);return data?reply({ok:true,...data}):reply({ok:false},503);}catch{return reply({ok:false},503);}}
