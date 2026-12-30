@@ -8,7 +8,7 @@
 <meta name="description" content="Returning Munchkins Daycare families can complete the 2027 re-enrolment form here.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="reenrol.css?v=20261230-1">
+<link rel="stylesheet" href="reenrol.css?v=20261230-2">
 </head>
 <body class="reenrol-page">
 <header class="site-header">
@@ -119,6 +119,7 @@
     <fieldset>
       <legend>4. Returning to Munchkins</legend>
       <div class="return-date-control" data-return-date><label>When is your child coming back? *<select id="return-date-choice" required><option value="opening" selected>Coming back on 11 January 2027</option><option value="other">Coming back on another date</option></select></label><label id="return-date-other" hidden>Choose a return date in January *<input name="returnDate" type="date" min="2027-01-11" max="2027-01-31" value="2027-01-11" required></label></div>
+      <div class="january-fee-control" data-january-fee><label><span>When will you pay your child's January school fees? *</span><small>Your child can only start once the January school fees are paid.</small><select name="januaryFeePlan" required><option value="">Choose an answer</option><option>Already paid</option><option>On or before 11 January</option><option>After 11 January</option><option>Not sure yet</option></select></label><div class="january-fee-note school-hours" data-fee-late hidden role="status"><strong>Please contact Munchkins.</strong><p>Your child can only start once the January school fees are paid. Please contact us to discuss your payment date.</p><a class="button secondary" href="https://wa.me/27653811958?text=Hi%20Munchkins%2C%20I%20would%20like%20to%20discuss%20my%20January%20school%20fee%20payment." target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div><label data-fee-date hidden><span>When do you expect to pay? (if you know)</span><input type="date" name="januaryFeeDate" min="2027-01-12" disabled></label></div>
       <label>Does your child wear nappies? *<select name="nappies" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
       <label>Do you use SASSA grant money to pay your child's school fees? *<select name="sassa" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
       <label>Are you interested in aftercare from 16:00 to 18:00 for R250? *<small>R250 for Munchkins children. R350 for other children. We will only offer aftercare if enough parents are interested. We will let you know.</small><select name="aftercare" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
@@ -151,8 +152,8 @@
 </main>
 <footer class="site-footer"><p>© 2027 Munchkins Daycare. All rights reserved.</p></footer>
 <script src="relationship-controls.js?v=1"></script>
-<script src="form-controls.js?v=1"></script>
-<script src="reenrol.js?v=20261230-1"></script>
+<script src="form-controls.js?v=2"></script>
+<script src="reenrol.js?v=20261230-2"></script>
 <script src="return-plans.js?v=5"></script>
 </body>
 </html>

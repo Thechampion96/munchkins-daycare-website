@@ -40,7 +40,7 @@ const groups = [
   ["Child and parent", [["childFirst","Child’s first name"],["childLast","Child’s surname"],["parent","Parent / guardian"],["parentWhatsApp","Parents’ group WhatsApp"],["parentPhone","Other phone"]]],
   ["Person responsible for fees", [["payer","Full name"],["payerRelationship","Relationship"],["payerWhatsApp","WhatsApp"]]],
   ["Emergency contact", [["emergency","Full name"],["emergencyRelationship","Relationship"],["emergencyPhone","Phone"]]],
-  ["Returning to Munchkins", [["returnDate","Expected return date"],["nappies","Wears nappies"],["sassa","Uses SASSA grant money for school fees"],["aftercare","Interested in aftercare"]]],
+  ["Returning to Munchkins", [["returnDate","Expected return date"],["januaryFeePlan","January school fee payment plan"],["januaryFeeDate","Expected payment date"],["nappies","Wears nappies"],["sassa","Uses SASSA grant money for school fees"],["aftercare","Interested in aftercare"]]],
   ["Health and consent", [["medicalConsent","Emergency medical consent"],["medicalNotes","Medical notes"],["acknowledgement","Fees and rules accepted"]]]
 ];
 
@@ -62,7 +62,7 @@ function showReview() {
       const value = document.createElement("dd");
       name.textContent = label;
       let text = String(values.get(key) || "").trim();
-      if (key === "returnDate" && /^\d{4}-\d{2}-\d{2}$/.test(text)) {
+      if (["returnDate","januaryFeeDate"].includes(key) && /^\d{4}-\d{2}-\d{2}$/.test(text)) {
         const [year,month,day] = text.split("-").map(Number);
         text = new Intl.DateTimeFormat("en-ZA", {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(year,month-1,day)));
       }

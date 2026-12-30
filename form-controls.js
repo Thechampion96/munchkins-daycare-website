@@ -51,3 +51,10 @@ document.querySelectorAll('input[name=birthCountry],input[name=nationality]').fo
  input.addEventListener('blur',()=>{const n=countryCanonical(input.value);if(n)input.value=n;close();});
  input.addEventListener('keydown',e=>{if(e.key==='Escape'){close();return;}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(list.hidden)render();if(!entries.length)return;active=Math.max(0,Math.min(entries.length-1,active+(e.key==='ArrowDown'?1:-1)));[...list.children].forEach((o,i)=>o.setAttribute('aria-selected',String(i===active)));const option=list.children[active];input.setAttribute('aria-activedescendant',option.id);option.scrollIntoView({block:'nearest'});}else if(e.key==='Enter'&&!list.hidden){e.preventDefault();if(active>=0)choose(entries[active]);else if(entries.length===1)choose(entries[0]);}});
 });
+
+// January payment is asked for each child; a declaration is not proof of payment.
+document.querySelectorAll('[data-january-fee]').forEach(box=>{
+ const choice=box.querySelector('select[name=januaryFeePlan]'), note=box.querySelector('[data-fee-late]'), dateWrap=box.querySelector('[data-fee-date]'),date=dateWrap.querySelector('input');
+ function sync(){const late=choice.value==='After 11 January',unsure=choice.value==='Not sure yet';note.hidden=!(late||unsure);dateWrap.hidden=!late;date.disabled=!late;if(!late){date.value='';date.setCustomValidity('');removeFieldError(date);}}
+ choice.addEventListener('change',sync);box.closest('form').addEventListener('reset',()=>queueMicrotask(sync));sync();
+});
