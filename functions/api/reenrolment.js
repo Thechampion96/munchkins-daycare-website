@@ -36,6 +36,16 @@ async function submitReturnPlan(form){
   return reply(true,200);
  }catch{return reply(false,502);}
 }
+// Payment plans are informational, never proof of payment. Older versions may omit.
+const JAN_PLANS=new Set(["Already paid","On or before 11 January","After 11 January","Not sure yet"]);
+function januaryPayment(form){
+ if(form.getAll("januaryFeePlan").length>1||form.getAll("januaryFeeDate").length>1)return null;
+ const plan=(form.get("januaryFeePlan")||"").trim(), date=(form.get("januaryFeeDate")||"").trim();
+ if(!plan)return date?null:"";
+ if(!JAN_PLANS.has(plan))return null;
+ if(date&& (plan!=="After 11 January"||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<"2027-01-12"||isNaN(Date.parse(date))||new Date(date+"T00:00:00Z").toISOString().slice(0,10)!==date))return null;
+ return date?plan+" ("+date+")":plan;
+}
 export async function onRequestPost({request,env}) {
   // No logging, local database or analytics for this data.
   const origin=request.headers.get("Origin");
@@ -56,7 +66,9 @@ export async function onRequestPost({request,env}) {
     data[key]=v;
   }
   if(data.acknowledgement!=="Yes"||!/^2027-01-(1[1-9]|2[0-9]|3[01])$/.test(data.returnDate))return reply(false,400);
+  const januaryPlan=januaryPayment(form);if(januaryPlan===null)return reply(false,400);
   const payload=new URLSearchParams();
+  if(januaryPlan)payload.set("entry.1284894121",januaryPlan);
   for(const [key,id] of Object.entries(MAP)){
     if(key==="returnDate"){
       const [year,month,day]=data[key].split("-");

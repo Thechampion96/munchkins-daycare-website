@@ -5,6 +5,16 @@ const RELATIONSHIP_ALIASES={'Grandmother':'Grand mother','Grandfather':'Grand Da
 const PHONES=new Set(['parentWhatsApp','parentPhone','payerWhatsApp','emergencyPhone','doctorPhone']);
 const asDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
 const reply=(ok,status)=>Response.json({ok},{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+// Payment plans are informational, never proof of payment. Older versions may omit.
+const JAN_PLANS=new Set(["Already paid","On or before 11 January","After 11 January","Not sure yet"]);
+function januaryPayment(form){
+ if(form.getAll("januaryFeePlan").length>1||form.getAll("januaryFeeDate").length>1)return null;
+ const plan=(form.get("januaryFeePlan")||"").trim(), date=(form.get("januaryFeeDate")||"").trim();
+ if(!plan)return date?null:"";
+ if(!JAN_PLANS.has(plan))return null;
+ if(date&& (plan!=="After 11 January"||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<"2027-01-12"||isNaN(Date.parse(date))||new Date(date+"T00:00:00Z").toISOString().slice(0,10)!==date))return null;
+ return date?plan+" ("+date+")":plan;
+}
 export function buildPayload(form,fields=FIELDS){
  if(form.get('website')||form.getAll('registrationPaid').length!==1||!['Yes','Priority','PriorityNow'].includes(form.get('registrationPaid')))return null;
  const body=new URLSearchParams();let dob,start;
@@ -24,6 +34,7 @@ export function buildPayload(form,fields=FIELDS){
   }
  }
  if(!dob||!start||start<'2027-01-11'||dob>=start)return null;
+ const januaryPlan=januaryPayment(form);if(januaryPlan===null)return null;if(januaryPlan)body.set("entry.217736260",januaryPlan);
  body.set('entry.1695341576',form.get('registrationPaid')==='PriorityNow'?'I want to pay R250 now if a place is available':form.get('registrationPaid')==='Priority'?'Will pay R250 by the end of this week if offered a place':'Paid R250');return body;
 }
 export async function onRequestPost({request}){
