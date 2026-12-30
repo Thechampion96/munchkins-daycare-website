@@ -116,3 +116,16 @@
 .return-refresh{padding:6px 12px;font-size:.8rem}
 #return-availability-status{font-size:.8rem;color:var(--muted);margin:6px 0}
 @media(max-width:500px){.return-availability{padding:12px;margin-top:18px}.return-age{padding:9px 4px}.return-open-total strong{font-size:1.9rem}}
+
+/* Mobile form controls: prevent native date/time sizing from extending past the card. */
+.reenrol-intro[hidden],.reenrol-policy[hidden]{display:none!important}
+.reenrol-form label,.reenrol-form fieldset,.reenrol-form .option-group{min-width:0;max-width:100%}
+.reenrol-form input:not([type=checkbox]):not([type=radio]),.reenrol-form select,.reenrol-form textarea{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+.reenrol-form .form-back{justify-self:start;background:none;border:0;color:var(--teal-dark);padding:4px 0;font:inherit;font-size:.87rem;text-decoration:underline;cursor:pointer}
+.reenrol-form .school-hours{border-radius:12px;background:#f1faf9;border:1px solid #d6e7e8;color:var(--teal-dark);padding:13px;font-size:.92rem;line-height:1.55;margin:0}
+.reenrol-form [aria-invalid="true"]{border-color:#bd5656!important;background:#fff8f8!important;box-shadow:0 0 0 1px #bd565626}
+.reenrol-form .field-error{display:block;color:#a43c3c;font-size:.8rem;font-weight:600;line-height:1.4;margin:0}
+.reenrol-form .country-results{border:1px solid #cce3e5;border-radius:12px;max-height:200px;overflow:auto;background:white;box-shadow:0 5px 12px #183e4610;margin-top:-4px}
+.reenrol-form .country-results [role=option]{padding:9px 12px;cursor:pointer;font-size:.92rem;font-weight:600;border-bottom:1px solid #edf3f4;line-height:1.3}
+.reenrol-form .country-results [role=option]:hover,.reenrol-form .country-results [aria-selected=true]{background:#e5f6f4}
+.reenrol-form .country-results p{padding:8px 12px;font-size:.85rem;margin:0;font-weight:400}

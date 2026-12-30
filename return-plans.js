@@ -1,6 +1,8 @@
 (() => {
  const form=document.getElementById('return-plan-form');
- const policy=document.querySelector('.reenrol-policy');
+ const policy=document.querySelector('.reenrol-policy'), intro=document.querySelector('.reenrol-intro');
+ const back=document.getElementById('back-to-plans');
+ form.noValidate=true;back.addEventListener('click',()=>{if(busy)return;form.hidden=true;intro.hidden=false;policy.hidden=true;intro.scrollIntoView({block:'start',behavior:'smooth'});});
  const returning=document.getElementById('reenrol-form');
  const fields=document.getElementById('return-plan-fields');
  const review=document.getElementById('plan-review');
@@ -36,8 +38,8 @@
  function showPlan(plan) {
   if(busy) return;
   if(form.hidden) wasReturningHidden=returning.hidden;
-  policy.hidden=true; returning.hidden=true; form.hidden=false;
-  if(done) {form.reset();previousPlan='';done=false;submit.hidden=false;}
+  policy.hidden=true; returning.hidden=true; intro.hidden=true; form.hidden=false;back.hidden=false;
+  if(done) {form.reset();clearFieldErrors(form);previousPlan='';done=false;submit.hidden=false;}
   plans.value=plan; editForm();form.querySelector('h2').focus();form.scrollIntoView({block:'start',behavior:'smooth'});
  }
  document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>showPlan(b.dataset.plan)));
@@ -45,8 +47,8 @@
  plans.addEventListener('change',update);reason.addEventListener('change',update);edit.addEventListener('click',editForm);
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(busy||done)return;
-  if(!/^\+?[\d ()-]{8,25}$/.test(form.elements.whatsapp.value.trim())){editForm();form.elements.whatsapp.setCustomValidity('Please enter a valid WhatsApp number.');form.reportValidity();return;}
-  if(!form.checkValidity()){editForm();form.reportValidity();return;}
+  if(!/^\+?[\d ()-]{8,25}$/.test(form.elements.whatsapp.value.trim())){editForm();form.elements.whatsapp.setCustomValidity('Please enter a valid WhatsApp number.');validateFields(form);return;}
+  if(!validateFields(form,false)){editForm();validateFields(form);return;}
   const data=new FormData(form);
   if(!reviewing){
    const list=document.createElement('dl');for(const [key,label] of Object.entries(labels)){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=String(data.get(key)||'').trim()||'Not provided';list.append(dt,dd);}
@@ -56,7 +58,7 @@
   try{
    const res=await fetch(form.action,{method:'POST',body:new URLSearchParams(data),headers:{Accept:'application/json'}});
    const result=await res.json();if(!res.ok||!result.ok)throw new Error('Unconfirmed');
-   done=true;document.getElementById('plan-intro').hidden=true;status.dataset.state='success';status.textContent=(branchInfo[data.get('returnPlan')]||branchInfo[UNSURE]).success;review.hidden=true;output.replaceChildren();fields.hidden=true;submit.hidden=true;form.reset();status.scrollIntoView({block:'center',behavior:'smooth'});
+   done=true;back.hidden=false;document.getElementById('plan-intro').hidden=true;status.dataset.state='success';status.textContent=(branchInfo[data.get('returnPlan')]||branchInfo[UNSURE]).success;review.hidden=true;output.replaceChildren();fields.hidden=true;submit.hidden=true;form.reset();status.scrollIntoView({block:'center',behavior:'smooth'});
   }catch{status.dataset.state='error';status.textContent='We could not confirm your answer was received. Please contact us on WhatsApp before trying again.';}
   finally{busy=false;submit.disabled=false;edit.disabled=false;}
  });

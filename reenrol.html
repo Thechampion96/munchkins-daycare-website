@@ -8,7 +8,7 @@
 <meta name="description" content="Returning Munchkins Daycare families can complete the 2027 re-enrolment form here.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="reenrol.css?v=20261229-3">
+<link rel="stylesheet" href="reenrol.css?v=20261230-1">
 </head>
 <body class="reenrol-page">
 <header class="site-header">
@@ -46,7 +46,7 @@
 
   </section>
   <form class="contact-form reenrol-form return-plan-form" id="return-plan-form" method="post" action="/api/reenrolment" hidden>
-    <h2 class="form-title" tabindex="-1">Tell us your plans</h2>
+    <button type="button" class="form-back" id="back-to-plans">← Back to choices</button><h2 class="form-title" tabindex="-1">Tell us your plans</h2>
     <p id="plan-intro">Please answer the questions below.</p>
     <fieldset id="return-plan-fields">
       <legend>Child and parent details</legend>
@@ -75,7 +75,7 @@
       <li>Fees must be paid by the end of each month.</li>
       <li>Full monthly fees are payable during holidays, public holidays, absences and December.</li>
       <li>Please give one calendar month's written notice when withdrawing your child.</li>
-      <li>Operating hours: 06:30–16:45. Please send water, not juice.</li>
+      <li>School opens at 06:30. Please bring your child before 08:30 and collect them before 16:30. Late collection will cost R50. Please send water, not juice.</li>
     </ul>
     <h3>2027 public school holidays (for reference)</h3>
     <p><strong>Munchkins stays open during school holidays.</strong> The dates below are for information only.</p>
@@ -93,7 +93,7 @@
     </div>
   </section>
   <form class="contact-form reenrol-form" id="reenrol-form" method="post" action="/api/reenrolment" hidden>
-    <h2 class="form-title" tabindex="-1">Re-enrolment form</h2>
+    <button type="button" class="form-back" id="back-to-return-info">← Back to information</button><h2 class="form-title" tabindex="-1">Re-enrolment form</h2>
     <p id="sibling-prefill" class="sibling-details" hidden>We have kept the parent, fee payer and emergency contact details. Please enter the next child’s details and check that the shared information is correct.</p>
     <p class="reenrol-required" id="required-note">Please complete all fields marked *</p>
     <fieldset>
@@ -151,7 +151,8 @@
 </main>
 <footer class="site-footer"><p>© 2027 Munchkins Daycare. All rights reserved.</p></footer>
 <script src="relationship-controls.js?v=1"></script>
-<script src="reenrol.js?v=20261228-7"></script>
-<script src="return-plans.js?v=4"></script>
+<script src="form-controls.js?v=1"></script>
+<script src="reenrol.js?v=20261230-1"></script>
+<script src="return-plans.js?v=5"></script>
 </body>
 </html>

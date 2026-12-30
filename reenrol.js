@@ -18,17 +18,20 @@ const finishFamily = document.getElementById("finish-family");
 const siblingPrefill = document.getElementById("sibling-prefill");
 const sharedKeys = ["parent","parentWhatsApp","parentPhone","payer","payerRelationship","payerWhatsApp","emergency","emergencyRelationship","emergencyPhone","returnDate","sassa"];
 let lastShared = null;
+const returnIntro=document.querySelector('.reenrol-intro'), returnPolicy=document.querySelector('.reenrol-policy'), returnBack=document.getElementById('back-to-return-info');
+form.noValidate=true;
+returnBack.addEventListener('click',()=>{if(submitting||submitted)return;form.hidden=true;returnIntro.hidden=false;returnPolicy.hidden=false;open.setAttribute('aria-expanded','false');open.scrollIntoView({block:'center',behavior:'smooth'});});
 function sharedFrom(data){return Object.fromEntries(sharedKeys.map(key=>[key,data.get(key)||""]));}
 function restoreShared(data){for(const [key,value] of Object.entries(data||{}))form.elements[key].value=value;}
 addSibling.addEventListener("click",()=>{
   if(!submitted||submitting||!lastShared)return;
-  form.reset();restoreShared(lastShared);syncRelationshipControls(form);syncReturnDate(form);lastShared=null;
+  form.reset();clearFieldErrors(form);restoreShared(lastShared);syncRelationshipControls(form);syncReturnDate(form);lastShared=null;
   submitted=false;reviewing=false;accepted=true;acknowledgement.value="Yes";
   siblingActions.hidden=true; siblingPrefill.hidden=false;
   document.getElementById("join-parents").hidden=true;
   document.getElementById("join-parents-link").removeAttribute("href");
   button.hidden=false;button.disabled=false;edit.disabled=false;open.disabled=false;
-  showForm();
+  returnBack.hidden=false;showForm();
 });
 finishFamily.addEventListener("click",()=>{if(submitted){lastShared=null;siblingActions.hidden=true;}});
 
@@ -98,6 +101,7 @@ open.addEventListener("click", () => {
   acknowledgement.value = "Yes";
   open.setAttribute("aria-expanded","true");
   form.hidden = false;
+  returnIntro.hidden=true;returnPolicy.hidden=true;returnBack.hidden=false;
   button.disabled = false;
   form.querySelector(".form-title").focus();
   form.scrollIntoView({block:"start",behavior:"smooth"});
@@ -106,12 +110,12 @@ form.addEventListener("submit", async event => {
   event.preventDefault();
   if (!accepted || acknowledgement.value !== "Yes" || submitting || submitted) return;
   if (!reviewing) {
-    if (form.reportValidity()) showReview();
+    if (validateFields(form)) showReview();
     return;
   }
   if (!form.checkValidity()) {
     showForm();
-    form.reportValidity();
+    validateFields(form);
     return;
   }
   submitting = true;
@@ -128,7 +132,7 @@ form.addEventListener("submit", async event => {
     });
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error("Not confirmed");
-    submitted = true;
+    submitted = true;returnBack.hidden=true;
     lastShared = sharedFrom(data);
     siblingActions.hidden = false; siblingPrefill.hidden = true;
     status.dataset.state = "success";
