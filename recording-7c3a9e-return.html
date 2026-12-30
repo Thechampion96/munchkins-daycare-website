@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Munchkins Daycare | Re-enrolment 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Returning Munchkins Daycare families can complete the 2027 re-enrolment form here.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="reenrol.css?v=20261230-3">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="form-action 'none';"><style>.recording-demo-badge{position:fixed;z-index:800;bottom:5px;left:8px;font:600 10px/1.3 sans-serif;color:#466d78;background:#ffffffe0;padding:3px 5px;border-radius:5px;pointer-events:none}.country-picker[open]{z-index:9000}</style></head>
+<body class="reenrol-page">
+<header class="site-header">
+  <a class="brand" href="/recording-7c3a9e.html" aria-label="Munchkins Daycare home"><img class="brand-header-image" src="assets/munchkins-daycare-header.png" alt="Munchkins Daycare"></a>
+  <nav aria-label="Main navigation"><a class="button secondary" href="/recording-7c3a9e.html">Back to home</a></nav>
+</header>
+<main class="reenrol-main">
+  <section class="reenrol-intro">
+    <p class="eyebrow">Returning families · 2027</p>
+    <h1>Welcome back to Munchkins!</h1>
+    <p class="opening-date">School opens Monday, 11 January 2027</p>
+    <p class="intro-copy">We are only taking <span id="reenrol-target">20</span> children for now. Please answer for each child.</p>
+    <p class="privacy-note">Your answers help us update our records, contact parents and keep children safe. Please share other people's contact details with their permission.</p>
+    <h2 id="return-question" class="return-question">Will your child return to Munchkins in 2027?</h2>
+    <div class="return-plan-actions" aria-labelledby="return-question">
+      <a class="button primary" href="#policy-title" id="january-choice">Yes, in January</a>
+      <button type="button" class="button secondary" data-plan="Planning to return in February or later" aria-controls="return-plan-form">Yes, in February or later</button>
+      <button type="button" class="button secondary" data-plan="Not returning in 2027" aria-controls="return-plan-form">No, my child is not returning</button>
+      <button type="button" class="button secondary" data-plan="Not sure yet" aria-controls="return-plan-form">Not sure yet</button>
+    </div>
+    <section class="return-availability" id="return-availability" aria-labelledby="return-availability-title">
+      <h2 id="return-availability-title">January places <span class="live-chip" id="return-live-chip" hidden>Live</span></h2>
+      <p id="return-availability-status" role="status">Checking available places…</p>
+      <div id="return-availability-counts" hidden>
+        <p class="return-open-total"><strong id="return-open">–</strong> <span id="return-open-label">open places</span></p>
+        <div class="return-age-grid">
+          <div class="return-age"><h3>2–3 years</h3><strong id="return-baby-open">–</strong><small id="return-baby-held">– places reserved</small></div>
+          <div class="return-age"><h3>4–5 years</h3><strong id="return-big-open">–</strong><small id="return-big-held">– places reserved</small></div>
+        </div>
+        <p class="return-wait"><strong id="return-waiting">–</strong> on the waiting list</p>
+        <p class="return-availability-note">We are keeping places for returning children while we wait for your answers. Please let us know your plans.</p>
+      </div>
+      <button type="button" class="button secondary return-refresh" id="return-refresh">Refresh places</button>
+    </section>
+
+  </section>
+  <form class="contact-form reenrol-form return-plan-form" id="return-plan-form" method="post" action="#demo" hidden>
+    <button type="button" class="form-back" id="back-to-plans">← Back to choices</button><h2 class="form-title" tabindex="-1">Tell us your plans</h2>
+    <p id="plan-intro">Please answer the questions below.</p>
+    <fieldset id="return-plan-fields">
+      <legend>Child and parent details</legend>
+      <label>Child's full name *<input name="childName" maxlength="140" required></label>
+      <label>Parent / guardian's full name *<input name="parentName" autocomplete="name" maxlength="140" required></label>
+      <label>WhatsApp number *<input name="whatsapp" type="tel" autocomplete="tel" maxlength="25"  required></label>
+      <label>What are your plans? *<select name="returnPlan" required>
+        <option value="">Choose an answer</option><option>Planning to return in February or later</option><option>Not returning in 2027</option><option>Not sure yet</option>
+      </select></label>
+      <p id="later-return-note" hidden>We will contact you to discuss your return. This does not book a place.</p>
+      <label><span id="reason-label">Why is your child not returning in January? *</span><select name="reason" required><option value="">Choose an answer</option><option>School fees / money</option><option>Not happy with the service</option><option>Other reason</option></select></label>
+      <label><span id="feedback-label">Please tell us more (optional)</span><textarea name="feedback" rows="3" maxlength="1000"></textarea></label>
+      <div class="reenrol-trap" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    </fieldset>
+    <section id="plan-review" class="review-panel" hidden><h3 tabindex="-1">Review your answers</h3><p>Please check before sending.</p><div id="plan-review-answers"></div><button type="button" class="button secondary" id="edit-plan">Edit my answers</button></section>
+    <button type="submit" class="button primary form-button" id="submit-plan">Review my answers</button>
+    <p role="status" aria-live="polite" id="plan-status"></p>
+    <p class="reenrol-help">Need help? <a href="https://wa.me/27653811958">Message us on WhatsApp</a>.</p>
+  </form>
+  <section class="reenrol-policy" aria-labelledby="policy-title" hidden>
+    <h2 id="policy-title">2027 fees and rules</h2>
+    <ul>
+      <li>December and January fees must be paid before your child returns. If your child does not return in January, you will lose the spot and need to register again.</li>
+      <li>R600 in January; R700 from the end of February. Children wearing nappies pay an extra R50 per month.</li>
+      <li>R50 per child per term towards wipes and toilet paper.</li>
+      <li>Fees must be paid by the end of each month.</li>
+      <li>Full monthly fees are payable during holidays, public holidays, absences and December.</li>
+      <li>Please give one calendar month's written notice when withdrawing your child.</li>
+      <li>School opens at 06:30. Please bring your child before 08:30 and collect them before 16:30. Late collection will cost R50. Please send water, not juice.</li>
+    </ul>
+    <h3>2027 public school holidays (for reference)</h3>
+    <p><strong>Munchkins stays open during school holidays.</strong> The dates below are for information only.</p>
+    <ul>
+      <li><strong>Term 1:</strong> 20 March to 5 April</li>
+      <li><strong>Term 2:</strong> 26 June to 19 July</li>
+      <li><strong>Term 3:</strong> 23 September to 4 October</li>
+      <li><strong>Term 4:</strong> From 9 December</li>
+    </ul>
+    <p><strong>Our yearly break:</strong> Munchkins closes on 15 December every year and opens in the second week of January the following year. In 2027, we open on Monday, 11 January.</p>
+    <div class="terms-actions">
+      <p>By continuing, you confirm that you have read and agree to the fees, payment arrangements and daycare rules above.</p>
+      <button type="button" id="open-reenrolment" class="button primary" aria-controls="reenrol-form" aria-expanded="false" disabled>Complete re-enrolment</button>
+      <noscript><p>Please enable JavaScript to complete re-enrolment.</p></noscript>
+    </div>
+  </section>
+  <form class="contact-form reenrol-form" id="reenrol-form" method="post" action="#demo" hidden>
+    <button type="button" class="form-back" id="back-to-return-info">← Back to information</button><h2 class="form-title" tabindex="-1">Re-enrolment form</h2>
+    <p id="sibling-prefill" class="sibling-details" hidden>We have kept the parent, fee payer and emergency contact details. Please enter the next child’s details and check that the shared information is correct.</p>
+    <p class="reenrol-required" id="required-note">Please complete all fields marked *</p>
+    <fieldset>
+      <legend>1. Child and parent details</legend>
+      <label>Child's first name *<input name="childFirst" maxlength="100" required></label>
+      <label>Child's surname *<input name="childLast" maxlength="100" required></label>
+      <label>Parent / guardian's full name *<input name="parent" autocomplete="name" maxlength="140" required></label>
+      <label>WhatsApp number for the parents' group *<input name="parentWhatsApp" type="tel" autocomplete="tel" maxlength="25" required></label>
+      <label>Parent's phone number (if different)<input name="parentPhone" type="tel" maxlength="25"></label>
+    </fieldset>
+    <fieldset>
+      <legend>2. Person responsible for fees</legend>
+      <label>Full name *<input name="payer" maxlength="140" required></label>
+      <div class="relationship-control" data-relationship><label>Relationship to child *<select data-rel-choice required><option value="">Choose relationship</option><option>Mother</option><option>Father</option><option>Grandmother</option><option>Grandfather</option><option>Aunt</option><option>Uncle</option><option>Brother</option><option>Sister</option><option>Legal guardian</option><option>Other family member</option><option>Friend</option><option value="__custom__">Not listed</option></select></label><label data-rel-custom-wrap hidden>Please type the relationship<input data-rel-custom type="text" maxlength="80" disabled></label><input type="hidden" name="payerRelationship" data-rel-value></div>
+      <label>WhatsApp number *<input name="payerWhatsApp" type="tel" maxlength="25" required></label>
+    </fieldset>
+    <fieldset>
+      <legend>3. Emergency contact</legend>
+      <label>Full name *<input name="emergency" maxlength="140" required></label>
+      <div class="relationship-control" data-relationship><label>Relationship to child *<select data-rel-choice required><option value="">Choose relationship</option><option>Mother</option><option>Father</option><option>Grandmother</option><option>Grandfather</option><option>Aunt</option><option>Uncle</option><option>Brother</option><option>Sister</option><option>Legal guardian</option><option>Other family member</option><option>Friend</option><option value="__custom__">Not listed</option></select></label><label data-rel-custom-wrap hidden>Please type the relationship<input data-rel-custom type="text" maxlength="80" disabled></label><input type="hidden" name="emergencyRelationship" data-rel-value></div>
+      <label>Phone number *<input name="emergencyPhone" type="tel" maxlength="25" required></label>
+    </fieldset>
+    <fieldset>
+      <legend>4. Returning to Munchkins</legend>
+      <div class="return-date-control" data-return-date><label>When is your child coming back? *<select id="return-date-choice" required><option value="opening" selected>Coming back on 11 January 2027</option><option value="other">Coming back on another date</option></select></label><label id="return-date-other" hidden>Choose a return date in January *<input name="returnDate" type="date" min="2027-01-11" max="2027-01-31" value="2027-01-11" required></label></div>
+      <div class="january-fee-control" data-january-fee><label><span>When will you pay your child's January school fees? *</span><small>Your child can only start once the January school fees are paid.</small><select name="januaryFeePlan" required><option value="">Choose an answer</option><option>Already paid</option><option>On or before 11 January</option><option>After 11 January</option><option>Not sure yet</option></select></label><div class="january-fee-note school-hours" data-fee-late hidden role="status"><strong>Please contact Munchkins.</strong><p>Your child can only start once the January school fees are paid. Please contact us to discuss your payment date.</p><a class="button secondary" href="https://wa.me/27653811958?text=Hi%20Munchkins%2C%20I%20would%20like%20to%20discuss%20my%20January%20school%20fee%20payment." target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></div><label data-fee-date hidden><span>When do you expect to pay? (if you know)</span><input type="date" name="januaryFeeDate" min="2027-01-12" disabled></label></div>
+      <label>Does your child wear nappies? *<select name="nappies" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
+      <label>Do you use SASSA grant money to pay your child's school fees? *<select name="sassa" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
+      <label>Are you interested in aftercare from 16:00 to 18:00 for R250? *<small>R250 for Munchkins children. R350 for other children. We will only offer aftercare if enough parents are interested. We will let you know.</small><select name="aftercare" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend>5. Health and consent</legend>
+      <label>May staff give first aid and seek emergency medical help or transport if needed? *<select name="medicalConsent" required><option value="">Choose an answer</option><option>Yes</option><option>No</option></select></label>
+      <label>Any new allergies, medical conditions or medication? (If none, leave blank)<textarea name="medicalNotes" rows="4" maxlength="2000"></textarea></label>
+
+    </fieldset>
+    <input type="hidden" name="acknowledgement" value="">
+    <div class="reenrol-trap" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <section id="review-panel" class="review-panel" hidden aria-labelledby="review-title">
+      <h3 id="review-title" tabindex="-1">Review your answers</h3>
+      <p>Please check your information before sending it to Munchkins. You can go back to make changes.</p>
+      <div id="review-answers"></div>
+      <button type="button" id="edit-answers" class="button secondary">Edit my answers</button>
+    </section>
+    <button type="submit" id="review-submit" class="button primary form-button" disabled>Review my answers</button>
+
+    <p id="reenrol-status" role="status" aria-live="polite"></p>
+    <section id="sibling-actions" class="sibling-actions" hidden><h3>Do you have another child to re-enrol?</h3><p>Use the same family details and enter your next child’s information.</p><button type="button" id="add-sibling" class="button primary">Add another child</button><button type="button" id="finish-family" class="button secondary">Finish</button></section>
+    <section class="join-parents" id="join-parents" hidden>
+      <h3>Join the 2027 parents’ group</h3>
+      <p>Your re-enrolment has been received. Tap below to request to join our WhatsApp group. We will review your request.</p>
+      <a class="button primary" id="join-parents-link" target="_blank" rel="noopener noreferrer">Request to join on WhatsApp</a>
+    </section>
+    <p class="reenrol-help">Need help? <a href="https://wa.me/27653811958">Message us on WhatsApp</a>.</p>
+  </form>
+</main>
+<footer class="site-footer"><p>© 2027 Munchkins Daycare. All rights reserved.</p></footer>
+<script src="relationship-controls.js?v=1"></script>
+<script src="form-controls.js?v=3"></script>
+<script src="recording-7c3a9e-return.js"></script>
+<script src="recording-7c3a9e-plans.js"></script>
+<span class="recording-demo-badge">Demo</span><script src="recording-7c3a9e-autofill.js"></script></body>
+</html>
